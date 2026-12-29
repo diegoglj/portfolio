@@ -228,6 +228,28 @@ export const CREDENTIALS = [
   { title: "Introduction to Cybersecurity", issuer: "Cisco", date: "Jul 2025" },
 ] as const;
 
+/* V6 Biotech two-tone heading — verbatim fragments of TAGLINE_HEAD
+   (first clause, and the "Hoy hago lo mismo con software" clause). */
+export const ABOUT_HEADLINE: { text: string; twoTone?: boolean }[] = [
+  { text: "Vengo de la física" },
+  { text: "Hoy hago lo mismo con software.", twoTone: true },
+];
+
+/* V6 footer line — verbatim closing sentence of PROCESS step 04. */
+export const FOOTER_LINE = "La IA envejece mal si nadie la cuida.";
+
+/* V6 Biotech section headings. Every string is a verbatim fragment of
+   existing copy: services = "IA enterprise" (TAGLINE_HEAD) + "punta
+   completa" (ABOUT_PARAS[1]); process = opening of PROCESS[2].body;
+   skills = "La punta completa" (ABOUT_PARAS[1]); credentials = ES
+   rendering of the CREDENTIALS comment in this file. */
+export const V6_HEADINGS = {
+  services: "IA enterprise de punta a punta",
+  process: "Del experimento al despliegue",
+  skills: "La punta completa",
+  credentials: "Credenciales que respaldan el stack",
+};
+
 /* Giant closing CTA — the "HABLEMOS" move */
 export const HABLEMOS = {
   question: "¿Trabajamos juntos?",

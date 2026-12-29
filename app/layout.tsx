@@ -4,6 +4,7 @@ import {
   JetBrains_Mono,
   Instrument_Serif,
   Red_Hat_Display,
+  Roboto_Mono,
 } from "next/font/google";
 import SmoothScroll from "@/components/SmoothScroll";
 import CursorReticle from "@/components/CursorReticle";
@@ -26,11 +27,21 @@ const instrument = Instrument_Serif({
   weight: "400",
 });
 
-/* Display face for giant editorial headlines (Ricardo Chance layer) */
+/* Display face for giant editorial headlines (Ricardo Chance layer).
+   Weight 400 serves V6 Biotech, whose headings are light per the
+   Integrated Bio reference. */
 const display = Red_Hat_Display({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["500", "700", "800", "900"],
+  weight: ["400", "500", "700", "800", "900"],
+});
+
+/* V6 Biotech signature mono (Integrated Bio reference): the lime-dot
+   micro-labels are set in Roboto Mono. */
+const robotoMono = Roboto_Mono({
+  variable: "--font-roboto-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
@@ -53,7 +64,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
-      className={`${jakarta.variable} ${jetbrains.variable} ${instrument.variable} ${display.variable}`}
+      className={`${jakarta.variable} ${jetbrains.variable} ${instrument.variable} ${display.variable} ${robotoMono.variable}`}
     >
       <body>
         <SmoothScroll />
