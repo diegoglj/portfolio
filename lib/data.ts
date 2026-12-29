@@ -124,6 +124,18 @@ export const SERVICES = [
   },
 ];
 
+/* V1 Gallery showcase — six real career stops as showcase cards.
+   Each ticker strip repeats the same set with flipped wide/narrow
+   parity, mirroring the Framer capture. hue = duotone card wash. */
+export const PROJECTS = [
+  { title: "Document Chat RAG", meta: "Creai · 2025", tag: "LangChain · RAG · LLM", hue: 0 },
+  { title: "LLM Development", meta: "UIS · 2024", tag: "fine-tuning · evals", hue: 1 },
+  { title: "DL Research · CFD", meta: "UIS · 2023", tag: "PyTorch · CNN", hue: 2 },
+  { title: "Full Stack · amb", meta: "amb · 2023", tag: "C# · SQL · .NET", hue: 3 },
+  { title: "Freelance AI", meta: "diegoglj · 2026", tag: "agents · MLOps", hue: 4 },
+  { title: "VB Developer · E&P", meta: "E&P · 2022", tag: "VBA · SQL Server", hue: 5 },
+] as const;
+
 /* Process — numbered editorial steps (Ricardo Chance structure) */
 export const PROCESS = [
   {
