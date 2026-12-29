@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, JetBrains_Mono, Instrument_Serif } from "next/font/google";
+import {
+  Plus_Jakarta_Sans,
+  JetBrains_Mono,
+  Instrument_Serif,
+  Red_Hat_Display,
+} from "next/font/google";
 import SmoothScroll from "@/components/SmoothScroll";
 import CursorReticle from "@/components/CursorReticle";
 import "./globals.css";
@@ -18,6 +23,13 @@ const instrument = Instrument_Serif({
   variable: "--font-instrument",
   subsets: ["latin"],
   weight: "400",
+});
+
+/* Display face for giant editorial headlines (Ricardo Chance layer) */
+const display = Red_Hat_Display({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: ["500", "700", "800", "900"],
 });
 
 export const metadata: Metadata = {
@@ -40,7 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
-      className={`${jakarta.variable} ${jetbrains.variable} ${instrument.variable}`}
+      className={`${jakarta.variable} ${jetbrains.variable} ${instrument.variable} ${display.variable}`}
     >
       <body>
         <SmoothScroll />

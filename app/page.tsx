@@ -1,8 +1,9 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import About from "@/components/sections/About";
+import Statement from "@/components/sections/Statement";
 import Skills from "@/components/sections/Skills";
-import EnterpriseAI from "@/components/sections/EnterpriseAI";
+import Services from "@/components/sections/Services";
+import Process from "@/components/sections/Process";
 import Contact from "@/components/sections/Contact";
 import Footer from "@/components/Footer";
 import ScrollVelocitySkew from "@/components/ScrollVelocitySkew";
@@ -13,9 +14,10 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        <About />
+        <Statement />
         <Skills />
-        <EnterpriseAI />
+        <Services />
+        <Process />
         <Contact />
       </main>
       <Footer />

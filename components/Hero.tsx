@@ -7,15 +7,16 @@ import ScrollTrigger from "gsap/ScrollTrigger";
 import NeuralField from "./NeuralField";
 import { HoverScrambleText } from "./ui/HoverScrambleText";
 import { TerminalHighlight } from "./ui/TerminalHighlight";
-import { NAME, ROLE, EYEBROW, TAGLINE_HEAD, TAGLINE_HL } from "@/lib/data";
+import { NAME, ROLE, EYEBROW, TAGLINE_HEAD, TAGLINE_HL, HERO_CTA, CONTACT } from "@/lib/data";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 /* Hero — a 300vh runway with a viewport-height sticky shell.
-   The name splits into per-character spans (Jakarta 800, gold on hover);
-   a gold neural field breathes behind it. Scrolling scrubs the exit:
-   the characters lift away from the center and the field dims as the
-   About section takes over. */
+   The name splits into per-character spans (display face 800, gold on
+   hover); a gold neural field breathes behind it. Dual CTAs (editorial
+   move) sit under the tagline. Scrolling scrubs the exit: characters
+   lift away from the center and the field dims as the statement takes
+   over. */
 
 const WORDS = NAME.split(" ");
 
@@ -41,7 +42,13 @@ export default function Hero() {
           { yPercent: 0, opacity: 1, duration: 0.9, stagger: 0.055, ease: "power4.out" },
           "-=0.35",
         )
-        .fromTo(".hero-scroll-cue", { opacity: 0 }, { opacity: 1, duration: 0.6 }, "-=0.4");
+        .fromTo(
+          ".hero-sub",
+          { opacity: 0, y: 10 },
+          { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" },
+          "-=0.5",
+        )
+        .fromTo(".hero-scroll-cue", { opacity: 0 }, { opacity: 1, duration: 0.6 }, "-=0.3");
 
       /* Runway scrub — fixed ends, immediateRender off so the entrance
          and the exit never fight over the same characters. */
@@ -124,6 +131,18 @@ export default function Hero() {
             <p className="hero-tagline">
               {TAGLINE_HEAD} <TerminalHighlight>{TAGLINE_HL}</TerminalHighlight>.
             </p>
+            <div className="hero-cta-row">
+              <a
+                className="cta-btn cta-primary"
+                href={`mailto:${CONTACT.email}`}
+                data-cursor-label="EMAIL"
+              >
+                {HERO_CTA.primary}
+              </a>
+              <a className="cta-btn" href="#skills" data-cursor-label="STACK">
+                {HERO_CTA.ghost} ↓
+              </a>
+            </div>
           </div>
         </div>
 

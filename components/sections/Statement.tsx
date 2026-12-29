@@ -1,22 +1,26 @@
-import { HoverScrambleText } from "../ui/HoverScrambleText";
-import { ABOUT_HEADLINE, ABOUT_PARAS, METRICS } from "@/lib/data";
+import { STATEMENT_HEADLINE, ABOUT_PARAS, METRICS } from "@/lib/data";
 
-export default function About() {
+/* 01 Perfil — the giant editorial statement (Ricardo Chance structure:
+   huge headline with serif-italic gold accents, prose below, metrics
+   strip closing the section). */
+export default function Statement() {
   return (
     <section className="section-wrap" id="about">
       <div className="section-label">
         <span className="num">01</span>
-        <span>About</span>
+        <span>Perfil</span>
         <span className="rule" aria-hidden="true" />
       </div>
 
-      <h2 className="about-headline">
-        <HoverScrambleText text={ABOUT_HEADLINE} duration={500} />
+      <h2 className="statement-headline">
+        {STATEMENT_HEADLINE.map((seg, i) =>
+          seg.italic ? <em key={i}>{seg.text}</em> : <span key={i}>{seg.text}</span>,
+        )}
       </h2>
 
       <div data-skew>
         {ABOUT_PARAS.map((p, i) => (
-          <p key={i} className="about-para">
+          <p key={i} className="prose-para">
             {p}
           </p>
         ))}

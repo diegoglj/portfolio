@@ -1,11 +1,13 @@
-import { CAPABILITIES } from "@/lib/data";
+import { SERVICES } from "@/lib/data";
 
-export default function EnterpriseAI() {
+/* 03 Servicios — capability grid with display-face titles and mono
+   gold tags. Each card is a cursor-reticle target. */
+export default function Services() {
   return (
-    <section className="section-wrap" id="enterprise-ai">
+    <section className="section-wrap" id="services">
       <div className="section-label">
         <span className="num">03</span>
-        <span>Enterprise AI</span>
+        <span>Servicios</span>
         <span className="rule" aria-hidden="true" />
       </div>
 
@@ -15,12 +17,8 @@ export default function EnterpriseAI() {
       </p>
 
       <div className="cap-grid">
-        {CAPABILITIES.map((c) => (
-          <article
-            key={c.num}
-            className="cap-card"
-            data-cursor-label={c.title}
-          >
+        {SERVICES.map((c) => (
+          <article key={c.num} className="cap-card" data-cursor-label={c.title}>
             <span className="cap-num">{c.num} /</span>
             <h3>{c.title}</h3>
             <p>{c.body}</p>

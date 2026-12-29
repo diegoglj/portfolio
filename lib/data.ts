@@ -12,7 +12,30 @@ export const TAGLINE_HEAD =
 
 export const TAGLINE_HL = "se despliega, se evalúa y se sostiene";
 
-export const ABOUT_HEADLINE = "De la física a la IA enterprise";
+/* Header nav — editorial anchors (Ricardo Chance structure) */
+export const NAV = [
+  { label: "Perfil", href: "#about" },
+  { label: "Stack", href: "#skills" },
+  { label: "Servicios", href: "#services" },
+  { label: "Proceso", href: "#process" },
+  { label: "Contacto", href: "#contact" },
+] as const;
+
+/* Hero CTAs — dual action like the reference editorial hero */
+export const HERO_CTA = {
+  primary: "Construyamos algo",
+  ghost: "Ver stack",
+} as const;
+
+/* Statement section headline. `italic` segments render in Instrument
+   Serif, gold — the serif-accent move from both reference sites. */
+export const STATEMENT_HEADLINE: { text: string; italic?: boolean }[] = [
+  { text: "De la " },
+  { text: "física", italic: true },
+  { text: " a la IA que se " },
+  { text: "despliega", italic: true },
+  { text: "." },
+];
 
 export const ABOUT_PARAS = [
   "Física en la UIS: aprender a modelar sistemas reales, medir el error y defender cada decisión con evidencia. Ese oficio — no el título — es lo que traigo al software.",
@@ -44,7 +67,7 @@ export const SKILLS = [
   "MLOps",
 ];
 
-export const CAPABILITIES = [
+export const SERVICES = [
   {
     num: "01",
     title: "RAG & Retrieval",
@@ -71,6 +94,30 @@ export const CAPABILITIES = [
   },
 ];
 
+/* Process — numbered editorial steps (Ricardo Chance structure) */
+export const PROCESS = [
+  {
+    num: "01",
+    title: "Descubrimiento",
+    body: "Entender el reto — datos, usuarios y restricciones — antes de escribir código o entrenar un modelo.",
+  },
+  {
+    num: "02",
+    title: "Prototipo con evidencia",
+    body: "Un proof-of-concept evaluable: RAG, agente o fine-tuning medido con benchmarks — no demos de notebook.",
+  },
+  {
+    num: "03",
+    title: "Producción",
+    body: "Del experimento al despliegue: pipelines, Azure, Docker, CI y observabilidad desde el día uno.",
+  },
+  {
+    num: "04",
+    title: "Soporte y evolución",
+    body: "Monitoreo, re-evals y mejora continua. La IA envejece mal si nadie la cuida.",
+  },
+];
+
 export const TERMINAL = {
   prompt: "guest@diegoglj",
   dir: "~",
@@ -87,10 +134,14 @@ export const TERMINAL = {
   ],
 };
 
+/* Giant closing CTA — the "HABLEMOS" move */
+export const HABLEMOS = {
+  question: "¿Trabajamos juntos?",
+  word: "HABLEMOS",
+  note: "Si tienes un reto de IA enterprise — o uno que parece de IA pero es infraestructura — escríbeme. Respondo desde Bucaramanga (GMT-5), contigo en cualquier timezone.",
+};
+
 export const CONTACT = {
-  label: "04",
-  title: "Hablemos",
-  body: "Si tienes un reto de IA enterprise — o uno que parece de IA pero es infraestructura — escríbeme. Respondo en Bucaramanga (GMT-5), contigo en cualquier timezone.",
   email: "hola@diegoglj.dev", // TODO: live once the domain is purchased
   github: "https://github.com/diegoglj",
   linkedin: "https://www.linkedin.com/in/diegoglj",

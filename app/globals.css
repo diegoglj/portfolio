@@ -22,9 +22,14 @@ html.lenis body {
 }
 
 /* ============================================================
-   GLOBALS — OLED Dark Portfolio
-   Background: #0D0B09 | Body: Plus Jakarta Sans
-   Code/Labels: JetBrains Mono | Accent: Antique Gold #C9A852
+   FUSED DESIGN SYSTEM
+   Structure: Ricardo Chance (editorial, giant headlines,
+   numbered process, HABLEMOS footer)
+   Skin:      Jonathan Jesni (warm OLED, antique gold,
+   terminal, mono labels, physics)
+   Type:      Red Hat Display (display) · Plus Jakarta Sans
+              (body) · JetBrains Mono (code/labels) ·
+              Instrument Serif (italic accents)
    ============================================================ */
 
 /* ---------- Reset & Base ---------- */
@@ -44,7 +49,7 @@ html {
 }
 
 :root {
-  /* Surfaces */
+  /* Surfaces — warm OLED (Jesni) */
   --bg: #0d0b09;
   --surface-0: #0d0b09;
   --surface-1: #141110;
@@ -60,6 +65,10 @@ html {
   --border-hairline: rgba(250, 245, 238, 0.07);
   --edge-top: rgba(250, 245, 238, 0.06);
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.5), 0 8px 24px rgba(0, 0, 0, 0.35);
+
+  /* Ambient glows — violet radial (Ricardo) over warm base */
+  --glow-violet: rgba(63, 36, 118, 0.22);
+  --glow-gold: rgba(201, 168, 82, 0.05);
 
   /* Motion */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -95,6 +104,19 @@ body {
   line-height: 1.6;
 }
 
+/* Ambient glow layer — the violet radial from the reference, dimmed
+   to sit behind warm OLED; gold bloom bottom-left balances it. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(900px 620px at 82% 6%, var(--glow-violet), transparent 65%),
+    radial-gradient(820px 620px at 6% 94%, var(--glow-gold), transparent 65%);
+}
+
 .mono {
   font-family: var(--font-jetbrains), monospace;
 }
@@ -122,6 +144,10 @@ html.reticle-on body {
   padding-block: clamp(72px, 11vh, 140px);
   max-width: 1240px;
   margin-inline: auto;
+}
+
+section[id] {
+  scroll-margin-top: 48px;
 }
 
 .section-label {
@@ -152,16 +178,8 @@ html.reticle-on body {
   will-change: transform;
 }
 
-.about-headline {
-  font-family: var(--font-instrument), Georgia, serif;
-  font-size: clamp(30px, 4.5vw, 52px);
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  color: var(--ink-0);
-  margin-bottom: clamp(24px, 4vh, 40px);
-}
-
-.about-para {
+/* Editorial prose (shared by statement + section intros) */
+.prose-para {
   max-width: 680px;
   font-size: clamp(15px, 1.6vw, 17px);
   line-height: 1.75;
@@ -179,51 +197,59 @@ html.reticle-on body {
   text-wrap: pretty;
 }
 
-.contact-cta {
+/* ============================================================
+   STATEMENT — giant editorial headline (Ricardo structure)
+   Display face + Instrument Serif italic gold accents
+   ============================================================ */
+.statement-headline {
+  font-family: var(--font-display), "Red Hat Display", sans-serif;
+  font-weight: 800;
+  font-size: clamp(34px, 5.6vw, 72px);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: var(--ink-0);
+  margin-bottom: clamp(24px, 4vh, 40px);
+  text-wrap: balance;
+}
+
+.statement-headline em {
+  font-family: var(--font-instrument), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--accent);
+  padding-right: 0.05em;
+}
+
+/* Metrics strip */
+.metrics-strip {
   display: flex;
-  gap: 12px;
+  gap: clamp(20px, 4vw, 48px);
   flex-wrap: wrap;
   margin-top: clamp(28px, 4vh, 44px);
+  padding-top: clamp(20px, 3vh, 32px);
+  border-top: 1px solid var(--border-hairline);
 }
 
-.cta-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 22px;
-  border: 1px solid var(--border-subtle);
-  border-radius: 100px;
-  font-family: var(--font-jetbrains), monospace;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  color: var(--ink-1);
-  text-decoration: none;
-  background: var(--surface-1);
-  transition:
-    border-color var(--t-mid),
-    background var(--t-mid),
-    color var(--t-mid);
-}
-
-.cta-btn:hover {
-  border-color: rgba(var(--accent-rgb), 0.45);
-  background: var(--surface-2);
+.metric .value {
+  font-family: var(--font-display), "Red Hat Display", sans-serif;
+  font-size: clamp(28px, 3.4vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
   color: var(--ink-0);
 }
 
-.cta-primary {
-  border-color: rgba(var(--accent-rgb), 0.35);
-  color: var(--accent);
-}
-
-/* Word gap in the split hero name */
-.hero-char-group + .hero-char-group {
-  margin-left: 0.22em;
+.metric .label {
+  margin-top: 4px;
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
 }
 
 /* ============================================================
-   HEADER
+   HEADER — mono hairline bar: name/role · nav · status
    ============================================================ */
 .site-header {
   position: fixed;
@@ -256,6 +282,23 @@ html.reticle-on body {
   color: var(--ink-0);
 }
 
+.site-header .nav {
+  display: flex;
+  gap: 18px;
+}
+
+@media (max-width: 900px) {
+  .site-header .nav {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header .loc {
+    display: none;
+  }
+}
+
 .header-dot {
   display: inline-block;
   width: 6px;
@@ -268,7 +311,7 @@ html.reticle-on body {
 }
 
 /* ============================================================
-   HERO — runway + sticky shell + split name
+   HERO — runway + sticky shell + split name + dual CTA
    ============================================================ */
 .hero-runway {
   position: relative;
@@ -339,19 +382,23 @@ html.reticle-on body {
   display: flex;
   flex-wrap: nowrap;
   gap: 0;
-  font-family: var(--font-jakarta), sans-serif;
+  font-family: var(--font-display), "Red Hat Display", sans-serif;
   font-size: clamp(52px, 10.5vw, 112px);
   font-weight: 800;
   letter-spacing: -0.04em;
   line-height: 0.95;
   color: var(--ink-0);
-  margin-bottom: clamp(18px, 3vh, 32px);
+  margin-bottom: clamp(16px, 2.6vh, 28px);
   text-wrap: nowrap;
 }
 
 .hero-char-group {
   display: inline-flex;
   will-change: transform;
+}
+
+.hero-char-group + .hero-char-group {
+  margin-left: 0.22em;
 }
 
 .hero-char {
@@ -375,20 +422,22 @@ html.reticle-on body {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-2);
-  margin-bottom: clamp(14px, 2.5vh, 24px);
-}
-
-.hero-role .slash {
-  color: var(--accent);
-  padding-inline: 0.5em;
+  margin-bottom: clamp(12px, 2vh, 20px);
 }
 
 .hero-tagline {
   max-width: min(560px, 90vw);
-  font-size: clamp(15px, 1.8vw, 18px);
+  font-size: clamp(14px, 1.7vw, 17px);
   line-height: 1.7;
   color: var(--ink-2);
   text-wrap: pretty;
+}
+
+.hero-cta-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: clamp(18px, 3vh, 30px);
 }
 
 .hero-scroll-cue {
@@ -447,6 +496,47 @@ html.reticle-on body {
   background-size: 100% 88%;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
+}
+
+/* ============================================================
+   CTAs (hero + contact)
+   ============================================================ */
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 100px;
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--ink-1);
+  text-decoration: none;
+  background: var(--surface-1);
+  transition:
+    border-color var(--t-mid),
+    background var(--t-mid),
+    color var(--t-mid);
+}
+
+.cta-btn:hover {
+  border-color: rgba(var(--accent-rgb), 0.45);
+  background: var(--surface-2);
+  color: var(--ink-0);
+}
+
+.cta-primary {
+  border-color: rgba(var(--accent-rgb), 0.35);
+  color: var(--accent);
+}
+
+.contact-cta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: clamp(24px, 4vh, 40px);
 }
 
 /* ============================================================
@@ -653,7 +743,7 @@ html.reticle-on body {
 }
 
 /* ============================================================
-   CAPABILITY CARDS (Enterprise AI)
+   SERVICES — capability cards (display-face titles)
    ============================================================ */
 .cap-grid {
   display: grid;
@@ -693,7 +783,7 @@ html.reticle-on body {
 
 .cap-card h3 {
   margin-top: 10px;
-  font-family: var(--font-jakarta), sans-serif;
+  font-family: var(--font-display), "Red Hat Display", sans-serif;
   font-size: clamp(18px, 2.2vw, 24px);
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -716,31 +806,80 @@ html.reticle-on body {
   color: var(--accent);
 }
 
-/* Metrics strip */
-.metrics-strip {
-  display: flex;
-  gap: clamp(20px, 4vw, 48px);
-  flex-wrap: wrap;
-  margin-top: clamp(28px, 4vh, 44px);
-  padding-top: clamp(20px, 3vh, 32px);
+/* ============================================================
+   PROCESS — numbered editorial rows (Ricardo structure)
+   ============================================================ */
+.process-list {
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.proc-row {
+  display: grid;
+  grid-template-columns: clamp(56px, 8vw, 96px) 1fr;
+  gap: clamp(16px, 3vw, 32px);
+  padding-block: clamp(24px, 4vh, 40px);
   border-top: 1px solid var(--border-hairline);
 }
 
-.metric .value {
-  font-family: var(--font-jakarta), sans-serif;
-  font-size: clamp(28px, 3.4vw, 40px);
+.proc-num {
+  font-family: var(--font-display), "Red Hat Display", sans-serif;
+  font-size: clamp(22px, 2.6vw, 32px);
   font-weight: 800;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--ink-3);
+  transition: color var(--t-mid);
+}
+
+.proc-row:hover .proc-num {
+  color: var(--accent);
+}
+
+.proc-title {
+  font-family: var(--font-display), "Red Hat Display", sans-serif;
+  font-size: clamp(18px, 2.2vw, 24px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--ink-0);
 }
 
-.metric .label {
-  margin-top: 4px;
+.proc-body {
+  margin-top: 8px;
+  max-width: 560px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+/* ============================================================
+   HABLEMOS — giant closing CTA (Ricardo footer move)
+   ============================================================ */
+.hablemos-block {
+  margin-top: clamp(40px, 6vh, 72px);
+}
+
+.hablemos-q {
   font-family: var(--font-jetbrains), monospace;
-  font-size: 10px;
-  letter-spacing: 0.14em;
+  font-size: 12px;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--ink-3);
+  margin-bottom: 12px;
+}
+
+.hablemos-word {
+  font-family: var(--font-display), "Red Hat Display", sans-serif;
+  font-size: clamp(56px, 12vw, 150px);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  color: var(--ink-0);
+  text-wrap: nowrap;
+}
+
+.hablemos-word .dot-gold {
+  color: var(--accent);
 }
 
 /* ============================================================
@@ -863,6 +1002,20 @@ html.reticle-on body {
   text-transform: uppercase;
   color: var(--ink-3);
   border-top: 1px solid var(--border-hairline);
+}
+
+.site-footer a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: var(--ink-0);
+}
+
+.footer-links {
+  display: flex;
+  gap: 10px;
 }
 
 /* ============================================================
