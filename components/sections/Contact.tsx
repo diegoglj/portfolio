@@ -23,6 +23,9 @@ export default function Contact() {
         <a className="cta-btn" href={CONTACT.github} rel="noopener">
           GitHub ↗
         </a>
+        <a className="cta-btn" href={CONTACT.linkedin} rel="noopener">
+          LinkedIn ↗
+        </a>
       </div>
     </section>
   );

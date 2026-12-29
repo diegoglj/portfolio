@@ -93,6 +93,7 @@ export const CONTACT = {
   body: "Si tienes un reto de IA enterprise — o uno que parece de IA pero es infraestructura — escríbeme. Respondo en Bucaramanga (GMT-5), contigo en cualquier timezone.",
   email: "hola@diegoglj.dev", // TODO: live once the domain is purchased
   github: "https://github.com/diegoglj",
+  linkedin: "https://www.linkedin.com/in/diegoglj",
 };
 
 export const YEAR = 2026; // static — Date() is blocked during prerender

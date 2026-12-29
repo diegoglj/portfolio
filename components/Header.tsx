@@ -13,6 +13,8 @@ export default function Header() {
         Bucaramanga, CO&nbsp;&nbsp;·&nbsp;&nbsp;
         <a href={CONTACT.github}>GitHub</a>
         &nbsp;&nbsp;·&nbsp;&nbsp;
+        <a href={CONTACT.linkedin}>LinkedIn</a>
+        &nbsp;&nbsp;·&nbsp;&nbsp;
         <a href={`mailto:${CONTACT.email}`}>Email</a>
       </span>
     </header>
