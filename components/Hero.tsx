@@ -98,10 +98,11 @@ export default function Hero() {
       <div className="hero-sticky">
         <div ref={fieldWrapRef} className="hero-field">
           <NeuralField
-            nodeCount={80}
+            nodeCount={400}
             pointColor={0xc9a852}
             edgeColor={0x8a7440}
-            pointOpacity={0.55}
+            pointOpacity={0.45}
+            edgeOpacity={0.16}
             className="h-full w-full"
           />
         </div>

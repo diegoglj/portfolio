@@ -18,6 +18,7 @@ interface NeuralFieldProps {
   pointColor?: number;
   edgeColor?: number;
   pointOpacity?: number;
+  edgeOpacity?: number;
   className?: string;
   /* Ambient camera drift + pointer parallax on/off (hero: on, lab: on) */
   ambient?: boolean;
@@ -38,6 +39,7 @@ export default function NeuralField({
   pointColor = 0x2dd4bf,
   edgeColor = 0x0d9488,
   pointOpacity = 0.9,
+  edgeOpacity = 0.32,
   className = "",
   ambient = true,
 }: NeuralFieldProps) {
@@ -119,7 +121,7 @@ export default function NeuralField({
     const edgeMat = new THREE.LineBasicMaterial({
       color: edgeColor,
       transparent: true,
-      opacity: 0.32,
+      opacity: edgeOpacity,
     });
     scene.add(new THREE.LineSegments(edgeGeo, edgeMat));
 
@@ -239,7 +241,7 @@ export default function NeuralField({
       edgeMat.dispose();
       renderer.dispose();
     };
-  }, [nodeCount, pointColor, edgeColor, pointOpacity, ambient]);
+  }, [nodeCount, pointColor, edgeColor, pointOpacity, edgeOpacity, ambient]);
 
   return <canvas ref={canvasRef} className={className} aria-hidden="true" />;
 }
