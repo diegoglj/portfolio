@@ -1,11 +1,10 @@
 import {
-  ABOUT_PARAS,
+  BASE,
   CONTACT,
   CREDENTIALS,
   EYEBROW,
   HABLEMOS,
   HERO_CTA,
-  NAV,
   NAME,
   PROCESS,
   PROJECTS,
@@ -15,31 +14,53 @@ import {
   STATEMENT_HEADLINE,
   YEAR,
 } from "@/lib/data";
+import Link from "next/link";
+import TickerToggle from "./TickerToggle";
 
-/* V1 Gallery — from-scratch skin. Structure and geometry taken from
-   Framer's "Shipped with Framer" community capture (ticker showcase,
-   tight display type, pill links); skin and copy are Juan Diego's. */
+/* V1 Gallery — rebuilt so the Framer capture's structure leads:
+   header row (tight display headline + pills) → ticker strips →
+   dense rows. The capture orders its sections header-first, then
+   two opposing marquee strips of wide/narrow cards; this page
+   re-orders Juan Diego's content around that skeleton instead of
+   the fused base's hero→about→services→… sequence.
+   Facts come only from lib/data.ts; connective microcopy is the
+   capture's product-marketing voice, ES-first. */
 
+function ProjectCards({ parity }: { parity: "even" | "odd" }) {
+  return (
+    <>
+      {PROJECTS.map((p, i) => {
+        const wide = parity === "even" ? i % 2 === 0 : i % 2 === 1;
+        return (
+          <div
+            className={`v1-card ${wide ? "wide" : "narrow"} hue-${p.hue}`}
+            key={i}
+          >
+            <span className="v1-card-ghost" aria-hidden="true">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <span className="v1-card-title">{p.title}</span>
+            <span className="v1-card-meta">
+              {p.meta} — {p.tag}
+            </span>
+          </div>
+        );
+      })}
+    </>
+  );
+}
+
+/* One capture strip: two identical sets, opposing travel directions
+   between strips, wide/narrow parity flipped per strip. */
 function ShowcaseStrip({ parity }: { parity: "even" | "odd" }) {
   return (
     <div className="v1-strip">
-      <div className={`v1-ticker ${parity === "odd" ? "v1-ticker-reverse" : ""}`}>
-        {[0, 1, 2].map((copy) => (
-          <div className="v1-card-set" key={copy} aria-hidden={copy !== 1}>
-            {PROJECTS.map((p, i) => {
-              const wide = parity === "even" ? i % 2 === 0 : i % 2 === 1;
-              return (
-                <div className={`v1-card ${wide ? "wide" : "narrow"} hue-${p.hue}`} key={i}>
-                  <span className="v1-card-ghost" aria-hidden="true">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="v1-card-title">{p.title}</span>
-                  <span className="v1-card-meta">
-                    {p.meta} — {p.tag}
-                  </span>
-                </div>
-              );
-            })}
+      <div
+        className={`v1-ticker ${parity === "odd" ? "v1-ticker-reverse" : ""}`}
+      >
+        {[0, 1].map((copy) => (
+          <div className="v1-card-set" key={copy} aria-hidden={copy === 1}>
+            <ProjectCards parity={parity} />
           </div>
         ))}
       </div>
@@ -47,64 +68,76 @@ function ShowcaseStrip({ parity }: { parity: "even" | "odd" }) {
   );
 }
 
+/* Skills ribbon — the capture's marquee language applied to SKILLS:
+   a thin opposing strip between hero and showcase. */
+function SkillsRibbon() {
+  return (
+    <section className="v1-ribbon" aria-label="Stack">
+      <div className="v1-ticker v1-ticker-reverse v1-ticker-slow">
+        {[0, 1].map((copy) => (
+          <div className="v1-ribbon-set" key={copy} aria-hidden={copy === 1}>
+            {SKILLS.map((s, i) => (
+              <span className="v1-ribbon-item" key={i}>
+                {s}
+                <i aria-hidden="true">◇</i>
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export default function V1Page() {
   return (
     <div className="v1-root">
       <header className="v1-topbar">
-        <a className="v1-mark" href="#about">
+        <span className="v1-mark">
           {NAME} <b>/ {ROLE}</b>
-        </a>
-        <nav className="v1-nav" aria-label="Secciones">
-          {NAV.map((n) => (
-            <a key={n.href} href={n.href}>
-              {n.label}
-            </a>
-          ))}
-        </nav>
-        <span className="v1-status">
-          <i aria-hidden="true" />
-          {EYEBROW}
+        </span>
+        <span className="v1-topbar-right">
+          <span className="v1-status">
+            <i aria-hidden="true" />
+            {EYEBROW}
+          </span>
+          <TickerToggle />
         </span>
       </header>
 
       <main>
-        <section className="v1-hero" id="about">
-          <h1>
+        {/* Capture header row at page scale: tight display headline
+            left, pill CTAs right, aligned to the baseline. */}
+        <section className="v1-hero">
+          <h1>{NAME}</h1>
+          <p className="v1-hero-statement">
             {STATEMENT_HEADLINE.map((seg, i) =>
               seg.italic ? <em key={i}>{seg.text}</em> : <span key={i}>{seg.text}</span>,
             )}
-          </h1>
-          <p className="v1-hero-sub">{ABOUT_PARAS[1]}</p>
-          <div className="v1-hero-cta">
-            <a className="v1-pill v1-pill-solid" href="#contact">
-              {HERO_CTA.primary}
-            </a>
-            <a className="v1-pill v1-pill-ghost" href="#skills">
-              {HERO_CTA.ghost}
-            </a>
-          </div>
-        </section>
-
-        <section className="v1-section" id="skills" aria-label="Stack">
-          <div className="v1-section-head">
-            <span className="num">01</span>
-            <h2>Stack</h2>
-            <span className="rule" aria-hidden="true" />
-          </div>
-          <p className="v1-stack">
-            {SKILLS.map((s, i) => (
-              <span key={s}>
-                {s}
-                {i < SKILLS.length - 1 ? <span className="sep"> · </span> : null}
-              </span>
-            ))}
           </p>
+          <div className="v1-hero-row">
+            <p className="v1-hero-meta">
+              {ROLE} · {BASE}
+            </p>
+            <div className="v1-hero-cta">
+              <a className="v1-pill v1-pill-solid" href="#contact">
+                {HERO_CTA.primary}
+              </a>
+              <a className="v1-pill v1-pill-ghost" href="#work">
+                {HERO_CTA.ghost}
+              </a>
+            </div>
+          </div>
         </section>
 
+        <SkillsRibbon />
+
+        {/* The capture's shipped-section, verbatim: header + two
+            opposing ticker strips of wide/narrow cards. */}
         <section className="v1-showcase" id="work" aria-labelledby="v1-work-title">
           <div className="v1-showcase-header">
             <h2 id="v1-work-title">En producción</h2>
-            <a className="v1-gallery-link" href={CONTACT.linkedin} rel="noopener">
+            <a className="v1-pill v1-pill-ghost" href={CONTACT.linkedin} rel="noopener">
               Ver LinkedIn
             </a>
           </div>
@@ -114,52 +147,56 @@ export default function V1Page() {
           </div>
         </section>
 
-        <section className="v1-section" id="services">
-          <div className="v1-section-head">
-            <span className="num">02</span>
+        <section className="v1-rows" id="services">
+          <div className="v1-rows-head">
             <h2>Servicios</h2>
-            <span className="rule" aria-hidden="true" />
+            <span className="v1-rows-count">
+              {String(SERVICES.length).padStart(2, "0")} formas de entrar
+            </span>
           </div>
-          <div className="v1-services">
+          <div className="v1-rows-list">
             {SERVICES.map((s) => (
-              <article className="v1-service" key={s.num}>
-                <span className="num">{s.num}</span>
+              <article className="v1-row" key={s.num}>
+                <span className="v1-row-num">{s.num}</span>
                 <h3>{s.title}</h3>
                 <p>{s.body}</p>
-                <span className="tag">{s.tag}</span>
+                <span className="v1-row-tag">{s.tag}</span>
               </article>
             ))}
           </div>
         </section>
 
-        <section className="v1-section" id="process">
-          <div className="v1-section-head">
-            <span className="num">03</span>
+        <section className="v1-rows" id="process">
+          <div className="v1-rows-head">
             <h2>Proceso</h2>
-            <span className="rule" aria-hidden="true" />
+            <span className="v1-rows-count">
+              {String(PROCESS.length).padStart(2, "0")} pasos
+            </span>
           </div>
-          <div className="v1-process">
+          <div className="v1-rows-list">
             {PROCESS.map((p) => (
-              <div className="v1-step" key={p.num}>
-                <span className="num">{p.num}</span>
+              <article className="v1-row" key={p.num}>
+                <span className="v1-row-num">{p.num}</span>
                 <h3>{p.title}</h3>
                 <p>{p.body}</p>
-              </div>
+                <span className="v1-row-tag" aria-hidden="true" />
+              </article>
             ))}
           </div>
         </section>
 
-        <section className="v1-section" id="credentials">
-          <div className="v1-section-head">
-            <span className="num">04</span>
+        <section className="v1-creds" id="credentials">
+          <div className="v1-rows-head">
             <h2>Credenciales</h2>
-            <span className="rule" aria-hidden="true" />
+            <span className="v1-rows-count">
+              {String(CREDENTIALS.length).padStart(2, "0")} verificados
+            </span>
           </div>
-          <div className="v1-creds">
+          <div className="v1-cred-grid">
             {CREDENTIALS.map((c) => (
               <div className="v1-cred" key={c.title}>
-                <span className="title">{c.title}</span>
-                <span className="meta">
+                <span className="v1-cred-title">{c.title}</span>
+                <span className="v1-cred-meta">
                   {c.issuer} · {c.date}
                   {"id" in c && c.id ? ` · ID ${c.id.toUpperCase()}` : ""}
                 </span>
@@ -169,34 +206,32 @@ export default function V1Page() {
         </section>
 
         <section className="v1-cta" id="contact">
-          <span className="question">{HABLEMOS.question}</span>
+          <span className="v1-cta-question">{HABLEMOS.question}</span>
           <h2>{HABLEMOS.word}</h2>
-          <p className="note">{HABLEMOS.note}</p>
+          <p className="v1-cta-note">{HABLEMOS.note}</p>
           <div className="v1-cta-row">
             <a className="v1-pill v1-pill-solid" href={`mailto:${CONTACT.email}`}>
               {CONTACT.email}
             </a>
-            <span className="v1-quiet-links">
-              <a href={CONTACT.github} rel="noopener">
-                GitHub ↗
-              </a>
-              <a href={CONTACT.linkedin} rel="noopener">
-                LinkedIn ↗
-              </a>
-            </span>
+            <a className="v1-pill v1-pill-ghost" href={CONTACT.github} rel="noopener">
+              GitHub
+            </a>
+            <a className="v1-pill v1-pill-ghost" href={CONTACT.linkedin} rel="noopener">
+              LinkedIn
+            </a>
           </div>
         </section>
       </main>
 
       <footer className="v1-footer">
         <span>
-          © {YEAR} {NAME} · Bucaramanga, CO
+          © {YEAR} {NAME} · {BASE}
         </span>
         <span>
           V1 Gallery ·{" "}
-          <a href="/" className="v1-foot-link">
-            versión principal ↗
-          </a>
+          <Link href="/" className="v1-foot-link">
+            versión principal
+          </Link>
         </span>
       </footer>
     </div>
