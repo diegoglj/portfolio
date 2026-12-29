@@ -15,6 +15,9 @@ import * as THREE from "three";
 
 interface NeuralFieldProps {
   nodeCount?: number;
+  /* Static tint override. When omitted, the field runs the color ramp:
+     the monochrome page stays black/white and this animation is the
+     only color presence (client direction, Dec 2026). */
   pointColor?: number;
   edgeColor?: number;
   pointOpacity?: number;
@@ -34,10 +37,20 @@ const DEFAULTS = {
   cursorForce: 0.05,
 };
 
+/* Color ramp: slow cycle ice → violet → amber → sea, ~26s per lap.
+   Edges run half a cycle offset from the points for depth. */
+const CYCLE = 26;
+const POINT_STOPS = [0x9dc0ff, 0xc9a8ff, 0xffcf8f, 0x86d9cf].map(
+  (h) => new THREE.Color(h)
+);
+const EDGE_STOPS = [0x5f74d8, 0x8a5fd8, 0xd89a4a, 0x3f9a8d].map(
+  (h) => new THREE.Color(h)
+);
+
 export default function NeuralField({
   nodeCount = DEFAULTS.nodeCount,
-  pointColor = 0x2dd4bf,
-  edgeColor = 0x0d9488,
+  pointColor,
+  edgeColor,
   pointOpacity = 0.9,
   edgeOpacity = 0.32,
   className = "",
@@ -50,8 +63,17 @@ export default function NeuralField({
     if (!canvas) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const animated = pointColor === undefined;
 
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    } catch {
+      /* No WebGL context (headless, ancient browsers): the field is
+         decorative — hide silently instead of throwing into the console. */
+      canvas.style.display = "none";
+      return;
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
     const scene = new THREE.Scene();
@@ -106,7 +128,7 @@ export default function NeuralField({
     const pointGeo = new THREE.BufferGeometry();
     pointGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
     const pointMat = new THREE.PointsMaterial({
-      color: pointColor,
+      color: pointColor ?? POINT_STOPS[0].getHex(),
       size: 0.075,
       transparent: true,
       opacity: pointOpacity,
@@ -119,11 +141,20 @@ export default function NeuralField({
     const edgeGeo = new THREE.BufferGeometry();
     edgeGeo.setAttribute("position", new THREE.BufferAttribute(edgePos, 3));
     const edgeMat = new THREE.LineBasicMaterial({
-      color: edgeColor,
+      color: edgeColor ?? EDGE_STOPS[0].getHex(),
       transparent: true,
       opacity: edgeOpacity,
     });
     scene.add(new THREE.LineSegments(edgeGeo, edgeMat));
+
+    /* color ramp helper: interpolate the stops over CYCLE seconds */
+    const tmp = new THREE.Color();
+    function ramp(stops: THREE.Color[], time: number, target: THREE.Color) {
+      const n = stops.length;
+      const x = (time / CYCLE) * n;
+      const i = Math.floor(x) % n;
+      target.copy(stops[i]).lerp(stops[(i + 1) % n], x - Math.floor(x));
+    }
 
     // ---- cursor state (NDC → world plane) ----
     const mouse = { x: 0, y: 0, active: false };
@@ -207,6 +238,15 @@ export default function NeuralField({
         edgePos[o + 5] = pos[b * 3 + 2];
       }
       edgeGeo.attributes.position.needsUpdate = true;
+
+      // the color animation: only color presence on the monochrome page
+      if (animated) {
+        const time = performance.now() / 1000;
+        ramp(POINT_STOPS, time, tmp);
+        pointMat.color.copy(tmp);
+        ramp(EDGE_STOPS, time + CYCLE / 2, tmp);
+        edgeMat.color.copy(tmp);
+      }
 
       // gentle camera drift + mouse parallax
       if (ambient) {

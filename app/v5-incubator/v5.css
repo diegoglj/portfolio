@@ -25,7 +25,8 @@
   /* semantic hues: tint = card bg, deep = accent (dots, hover ink) */
   --v5-agua: #bed2f5;
   --v5-agua-deep: #0046c7;
-  --v5-lima: #d9db4d;
+  /* lima replaced by lavender (client: no green); black ink on it >= 8:1 */
+  --v5-lima: #b7a6f2;
   --v5-lima-deep: #66662a;
   --v5-coral: #dcb688;
   --v5-coral-deep: #b1653b;

@@ -17,7 +17,7 @@ interface TerminalHighlightProps {
    highlight. */
 export function TerminalHighlight({
   children,
-  color = "#C9A852",
+  color = "#F5F5F5",
   delay = 0,
   animate = true,
 }: TerminalHighlightProps) {
@@ -28,7 +28,7 @@ export function TerminalHighlight({
     if (!highlight) return;
 
     if (!animate) {
-      gsap.set(highlight, { backgroundSize: "100% 100%", color: "#0D0B09" });
+      gsap.set(highlight, { backgroundSize: "100% 100%", color: "#0B0B0B" });
       return;
     }
 
@@ -40,7 +40,7 @@ export function TerminalHighlight({
         { backgroundSize: "0% 100%", color: "inherit" },
         {
           backgroundSize: "100% 88%",
-          color: "#0D0B09",
+          color: "#0B0B0B",
           duration: 0.7,
           ease: "power3.out",
         },

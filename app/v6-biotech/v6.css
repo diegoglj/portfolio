@@ -13,12 +13,13 @@
 .v6-root {
   --v6-bg: #f7f7f5;
   --v6-grey: #eeeeee;
-  --v6-ink: #222f30;
-  --v6-ink-2: #445e5f; /* deep sea green — secondary text, >=4.5:1 on bg */
-  --v6-two: #3c5e5f; /* bicolor heading accent */
-  --v6-lime: #a7e26e;
-  --v6-mint: #cef79e;
-  --v6-sage: #c9cbbe;
+  --v6-ink: #202329; /* neutral charcoal (was green-tinted) — hero bg + text */
+  --v6-ink-2: #47537a; /* deep slate blue — secondary text, >=4.5:1 on bg */
+  --v6-two: #39406b; /* bicolor heading accent — deep periwinkle slate */
+  /* lime replaced by periwinkle (client: no green backgrounds) */
+  --v6-lime: #a5b8ff;
+  --v6-mint: #c7d0f7;
+  --v6-sage: #c9ccd4; /* neutral gray (was sage green) */
   --v6-paper: #f7f7f5; /* text on dark */
   --v6-hairline: rgba(34, 47, 48, 0.14);
   --v6-hairline-dark: rgba(247, 247, 245, 0.16);

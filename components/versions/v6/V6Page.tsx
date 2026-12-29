@@ -65,7 +65,7 @@ export default function V6Page() {
       <section className="v6-hero">
         <div className="v6-hero-field" aria-hidden="true">
           <AsciiField
-            colors={["#3c5e5f", "#a7e26e", "#cef79e"]}
+            colors={["#3c4a6e", "#8fa3e8", "#c7d0f7"]}
             cell={9}
             wander
             sweep

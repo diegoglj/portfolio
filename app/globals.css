@@ -50,17 +50,19 @@ html {
 
 :root {
   /* Surfaces — warm OLED (Jesni) */
-  --bg: #0d0b09;
-  --surface-0: #0d0b09;
-  --surface-1: #141110;
-  --surface-2: #1a1613;
-  --ink-0: #faf5ee;
-  --ink-1: #d6d0c6;
-  --ink-2: #a8a196;
-  --ink-3: #6f6a61;
-  --accent: #c9a852;
+  /* Monochrome base (client direction): black/white/gray only; the color
+     presence lives in the neural field ramp animation. */
+  --bg: #0b0b0b;
+  --surface-0: #0b0b0b;
+  --surface-1: #141414;
+  --surface-2: #1c1c1c;
+  --ink-0: #f5f5f5;
+  --ink-1: #d4d4d4;
+  --ink-2: #a3a3a3;
+  --ink-3: #737373;
+  --accent: #f5f5f5;
   --accent-rgb: 201, 168, 82;
-  --accent-cool: #8fb8a8;
+  --accent-cool: #a3a3a3;
   --border-subtle: rgba(250, 245, 238, 0.1);
   --border-hairline: rgba(250, 245, 238, 0.07);
   --edge-top: rgba(250, 245, 238, 0.06);
@@ -69,7 +71,7 @@ html {
   /* Ambient glows — violet radial (Ricardo) dimmed to a depth hint,
      gold bloom bottom-left balances it */
   --glow-violet: rgba(63, 36, 118, 0.08);
-  --glow-gold: rgba(201, 168, 82, 0.05);
+  --glow-gold: rgba(245, 245, 245, 0.045);
 
   /* Motion */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -306,7 +308,7 @@ section[id] {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #34d27b;
+  background: #f5f5f5;
   margin-right: 8px;
   vertical-align: -1px;
 }
@@ -363,7 +365,7 @@ section[id] {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #34d27b;
+  background: #f5f5f5;
   animation: heroDotPulse 2.2s var(--ease-in-out-expo) infinite;
   flex-shrink: 0;
 }
@@ -662,7 +664,7 @@ section[id] {
 }
 
 .term-shell-inner {
-  background: #161310;
+  background: #161616;
   border-radius: calc(16px - 3px);
   box-shadow: inset 0 1px 0 var(--edge-top);
   overflow: hidden;
@@ -734,15 +736,15 @@ section[id] {
 }
 
 .term-key {
-  color: #d8bc87;
+  color: #e5e5e5;
 }
 
 .term-str {
-  color: #aec6a4;
+  color: #b5b5b5;
 }
 
 .term-punct {
-  color: #525e78;
+  color: #9a9a9a;
 }
 
 .terminal-cursor {
