@@ -18,6 +18,7 @@ export const NAV = [
   { label: "Stack", href: "#skills" },
   { label: "Servicios", href: "#services" },
   { label: "Proceso", href: "#process" },
+  { label: "Credenciales", href: "#credentials" },
   { label: "Contacto", href: "#contact" },
 ] as const;
 
@@ -151,17 +152,67 @@ export const TERMINAL = {
   prompt: "guest@diegoglj",
   dir: "~",
   command: "node developer.js",
-  /* Strict JSON lines: [key, value] pairs rendered with term-* classes */
+  /* Strict JSON lines: [key, value] pairs rendered with term-* classes.
+     `value` may be an array — rendered as a JSON array, one item per
+     line, so the real career path fits the terminal width. */
   lines: [
     { key: "name", value: "Juan Diego" },
     { key: "role", value: "AI Full Stack Engineer" },
     { key: "company", value: "Creai" },
-    { key: "path", value: "Physics → ML Engineer → AI Full Stack" },
+    {
+      key: "experience",
+      value: [
+        "Deep Learning Researcher — UIS",
+        "ML Engineer · LLM Development — UIS",
+        "Full Stack Engineer — amb",
+        "ML Engineer — Creai",
+      ],
+    },
     { key: "base", value: "Bucaramanga, CO" },
     { key: "focus", value: "RAG · agents · fine-tuning · MLOps" },
     { key: "status", value: "open to freelance" },
   ],
 };
+
+/* Credentials that back the stack — curated from ~25 LinkedIn certs,
+   not collected for show. Cisco card has no public credential ID. */
+export const CREDENTIALS = [
+  { title: "Redes Neuronales con PyTorch", issuer: "Platzi", date: "Sep 2024", id: "6bd8fd52" },
+  {
+    title: "Embeddings y Bases de Datos Vectoriales para NLP",
+    issuer: "Platzi",
+    date: "Aug 2024",
+    id: "9639cc0b",
+  },
+  { title: "Next.js 14", issuer: "Platzi", date: "Sep 2024", id: "4d64e58f" },
+  { title: "React.js", issuer: "Platzi", date: "Aug 2024", id: "9194fe75" },
+  { title: "Django", issuer: "Platzi", date: "Aug 2024", id: "b3c17ef2" },
+  {
+    title: "Manipulación y Transformación de Datos con Pandas y NumPy",
+    issuer: "Platzi",
+    date: "Sep 2024",
+    id: "afd0b69a",
+  },
+  {
+    title: "Tableau: Visualización de Datos y Storytelling",
+    issuer: "Platzi",
+    date: "Aug 2024",
+    id: "caa88289",
+  },
+  {
+    title: "Análisis de Negocios para Ciencia de Datos",
+    issuer: "Platzi",
+    date: "Aug 2024",
+    id: "cf36af22",
+  },
+  {
+    title: "Matemáticas para Data Science: Estadística Descriptiva",
+    issuer: "Platzi",
+    date: "Apr 2022",
+    id: "b98177b3",
+  },
+  { title: "Introduction to Cybersecurity", issuer: "Cisco", date: "Jul 2025" },
+] as const;
 
 /* Giant closing CTA — the "HABLEMOS" move */
 export const HABLEMOS = {

@@ -7,7 +7,7 @@ export default function Contact() {
   return (
     <section className="section-wrap" id="contact">
       <div className="section-label">
-        <span className="num">05</span>
+        <span className="num">06</span>
         <span>Contacto</span>
         <span className="rule" aria-hidden="true" />
       </div>

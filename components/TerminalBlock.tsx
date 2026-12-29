@@ -86,7 +86,23 @@ export default function TerminalBlock() {
               {"  "}
               <span className="term-key">&quot;{line.key}&quot;</span>
               <P>: </P>
-              <span className="term-str">&quot;{line.value}&quot;</span>
+              {Array.isArray(line.value) ? (
+                <span>
+                  <P>[</P>
+                  {"\n"}
+                  {line.value.map((v, vi) => (
+                    <span key={vi}>
+                      {"    "}
+                      <span className="term-str">&quot;{v}&quot;</span>
+                      {vi < line.value.length - 1 ? <P>,</P> : null}
+                      {"\n"}
+                    </span>
+                  ))}
+                  <P>]</P>
+                </span>
+              ) : (
+                <span className="term-str">&quot;{line.value}&quot;</span>
+              )}
               {i < lines.length - 1 ? <P>,</P> : null}
               {"\n"}
             </span>

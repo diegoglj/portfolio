@@ -876,6 +876,63 @@ section[id] {
 }
 
 /* ============================================================
+   CREDENTIALS — quiet cert grid (title + mono meta line)
+   ============================================================ */
+.credentials-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: clamp(24px, 4vw, 56px);
+}
+
+@media (max-width: 760px) {
+  .credentials-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cred-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-block: 14px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.cred-title {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink-1);
+  text-wrap: pretty;
+}
+
+.cred-meta {
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.cred-note {
+  margin-top: 20px;
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.cred-note a {
+  color: var(--ink-3);
+  text-decoration: none;
+  transition: color var(--t-fast);
+}
+
+.cred-note a:hover {
+  color: var(--accent);
+}
+
+/* ============================================================
    HABLEMOS — giant closing CTA (Ricardo footer move)
    ============================================================ */
 .hablemos-block {
