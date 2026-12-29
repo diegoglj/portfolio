@@ -987,6 +987,170 @@ section[id] {
 }
 
 /* ============================================================
+   CURSOR BUILD — ghost cursor tracing construction strokes
+   ============================================================ */
+:root {
+  --z-build: 55;
+}
+
+/* While a stroke is traced, the native cursor AND the detection
+   reticle yield — only one pointer exists at a time. */
+html.build-active body {
+  cursor: none;
+}
+
+html.build-active .cursor-reticle {
+  opacity: 0 !important;
+}
+
+.build-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--z-build);
+  pointer-events: none;
+}
+
+.build-stroke {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1;
+}
+
+.ghost-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  z-index: var(--z-build);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s var(--ease-out-expo);
+}
+
+.ghost-cursor.is-on {
+  opacity: 1;
+}
+
+.gc-corner {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border: 0 solid var(--accent);
+}
+
+.gc-tl {
+  top: 0;
+  left: 0;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+
+.gc-tr {
+  top: 0;
+  right: 0;
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+
+.gc-bl {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+}
+
+.gc-br {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+}
+
+.gc-dot {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.gc-label {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* ============================================================
+   PORTRAIT — editorial photo card in the statement section
+   ============================================================ */
+.statement-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(240px, 28vw, 340px);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .statement-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .portrait-card {
+    max-width: 320px;
+  }
+}
+
+.portrait-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  background: var(--surface-1);
+  padding: 10px;
+  box-shadow:
+    inset 0 1px 0 var(--edge-top),
+    var(--shadow-card);
+}
+
+.portrait-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.portrait-cap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding-inline: 4px;
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.portrait-cap::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+/* ============================================================
    FOOTER
    ============================================================ */
 .site-footer {

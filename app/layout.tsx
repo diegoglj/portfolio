@@ -7,6 +7,7 @@ import {
 } from "next/font/google";
 import SmoothScroll from "@/components/SmoothScroll";
 import CursorReticle from "@/components/CursorReticle";
+import CursorBuild from "@/components/CursorBuild";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <SmoothScroll />
         <CursorReticle />
+        <CursorBuild />
         {children}
       </body>
     </html>

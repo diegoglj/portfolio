@@ -1,8 +1,8 @@
 import { STATEMENT_HEADLINE, ABOUT_PARAS, METRICS } from "@/lib/data";
 
 /* 01 Perfil — the giant editorial statement (Ricardo Chance structure:
-   huge headline with serif-italic gold accents, prose below, metrics
-   strip closing the section). */
+   huge headline with serif-italic gold accents), portrait card beside
+   the prose, metrics strip closing the section. */
 export default function Statement() {
   return (
     <section className="section-wrap" id="about">
@@ -18,12 +18,24 @@ export default function Statement() {
         )}
       </h2>
 
-      <div data-skew>
-        {ABOUT_PARAS.map((p, i) => (
-          <p key={i} className="prose-para">
-            {p}
-          </p>
-        ))}
+      <div className="statement-grid">
+        <div data-skew>
+          {ABOUT_PARAS.map((p, i) => (
+            <p key={i} className="prose-para">
+              {p}
+            </p>
+          ))}
+        </div>
+
+        <figure className="portrait-card">
+          <img
+            src="/juan-diego.jpeg"
+            alt="Juan Diego — AI Full Stack Engineer"
+            width={400}
+            height={400}
+          />
+          <figcaption className="portrait-cap">Juan Diego · Bucaramanga, CO</figcaption>
+        </figure>
       </div>
 
       <div className="metrics-strip">
