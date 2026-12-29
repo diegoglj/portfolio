@@ -5,6 +5,8 @@ export const NAME = "Juan Diego";
 
 export const ROLE = "AI Full Stack Engineer";
 
+export const BASE = "Bucaramanga, CO";
+
 export const EYEBROW = "Disponible para freelance";
 
 export const TAGLINE_HEAD =
