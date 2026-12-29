@@ -1,0 +1,203 @@
+/* ============================================================
+   REFERENCIA VERBATIM — NO SE IMPORTA.
+   Copia exacta del CSS del capture 21st.dev
+   (framer.com?section=07-section, style-0.css / section.pretty.css).
+   Vive aquí solo como fuente de verdad para auditar el port:
+   el CSS que se renderiza es ./style.css (misma reglas, scopeado
+   con @scope (.shipped-with-framer-root) + guard reduced-motion).
+   ============================================================ */
+
+@font-face {
+  font-family: Walsheim;
+  src: url(https://assets.21st.dev/42nd/studio/d9c6aee35f02cd306a8b4d22659706bbdd888772e3ca72a8a8b8af444c7d082d/assets/walsheim.woff2) format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url(https://assets.21st.dev/42nd/studio/d9c6aee35f02cd306a8b4d22659706bbdd888772e3ca72a8a8b8af444c7d082d/assets/inter.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  margin: 0;
+  min-width: 320px;
+  background: #000;
+  color: #fff;
+}
+body {
+  -webkit-font-smoothing: antialiased;
+  font-family: Inter, Arial, sans-serif;
+}
+.shipped-section {
+  --wide: 700px;
+  --narrow: 220px;
+  --card-height: 450px;
+  --cycle: 2820px;
+  --duration: 94s;
+  --radius: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120px 20px;
+  gap: 40px;
+  overflow: hidden;
+}
+.section-header {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+h2 {
+  font-family: Walsheim, Arial, sans-serif;
+  font-size: 44px;
+  font-weight: 500;
+  line-height: 48.40625px;
+  letter-spacing: -0.04em;
+  margin: 0;
+  width: 400px;
+}
+.gallery-link {
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  background: #ffffff1a;
+  border-radius: 8px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  line-height: 1;
+  font-variation-settings: "opsz" 18, "wght" 540;
+  font-feature-settings: "cv01", "cv09", "cv11", "cv05";
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.gallery-link:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+.gallery {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.showcase-strip {
+  height: var(--card-height);
+  width: 100%;
+  position: relative;
+  overflow: clip;
+  border-radius: var(--radius);
+}
+.ticker {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  will-change: transform;
+  animation: travel-left var(--duration) linear infinite;
+}
+.ticker-reverse {
+  animation-name: travel-right;
+}
+.card-set {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 10px;
+  flex: none;
+}
+.site-card {
+  position: relative;
+  flex: none;
+  height: var(--card-height);
+  border-radius: var(--radius);
+  overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.site-card:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.site-card.wide {
+  width: var(--wide);
+}
+.site-card.narrow {
+  width: var(--narrow);
+}
+.site-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: inherit;
+}
+@keyframes travel-left {
+  0% {
+    transform: translate(calc(-1 * var(--cycle)));
+  }
+  to {
+    transform: translate(calc(-2 * var(--cycle)));
+  }
+}
+@keyframes travel-right {
+  0% {
+    transform: translate(calc(-1 * var(--cycle)));
+  }
+  to {
+    transform: translate(0);
+  }
+}
+@media (min-width: 810px) and (max-width: 1199.98px) {
+  .shipped-section {
+    --wide: 528px;
+    --narrow: 166px;
+    --card-height: 339.55px;
+    --cycle: 2142px;
+    --duration: 71.4s;
+  }
+  h2 {
+    font-size: 36px;
+  }
+}
+@media (max-width: 809.98px) {
+  .shipped-section {
+    --wide: 404px;
+    --narrow: 127px;
+    --card-height: 259.765625px;
+    --cycle: 1653px;
+    --duration: 55.1s;
+    --radius: 6px;
+    padding: 80px 20px 60px;
+  }
+  .section-header {
+    align-items: flex-end;
+  }
+  h2 {
+    font-size: 28px;
+    line-height: 30.796875px;
+    width: 150px;
+  }
+  .gallery-link {
+    margin-bottom: 0;
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+}

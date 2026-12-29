@@ -1,0 +1,13 @@
+/* Guards de host para la ruta del capture VERBATIM "Shipped with Framer".
+   El capture asume un documento desnudo (html/body #000 cubriendo todo el
+   viewport). El globals.css de este repo (preflight de Tailwind, body
+   warm-OLED, cursor del sitio) sigue siendo site-wide y no se toca;
+   estas reglas mantienen el área de pintura del wrapper idéntica a la
+   del capture. El CSS de la sección vive en
+   components/sections/shipped-with-framer/style.css (@scope). */
+
+.shipped-with-framer-root {
+  /* En el capture el fondo #000 de html/body cubre el viewport completo,
+     incluso cuando la sección es más corta que el fold (mobile). */
+  min-height: 100vh;
+}
