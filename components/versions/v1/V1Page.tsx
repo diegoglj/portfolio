@@ -91,21 +91,11 @@ export default function V1Page() {
             <h2>Stack</h2>
             <span className="rule" aria-hidden="true" />
           </div>
-          <p
-            style={{
-              margin: 0,
-              fontFamily: "var(--v1-mono)",
-              fontSize: "12px",
-              letterSpacing: "0.1em",
-              textTransform: "uppercase",
-              lineHeight: 2,
-              color: "var(--v1-ink-1)",
-            }}
-          >
+          <p className="v1-stack">
             {SKILLS.map((s, i) => (
               <span key={s}>
                 {s}
-                {i < SKILLS.length - 1 ? <span style={{ color: "var(--v1-gold)" }}> · </span> : null}
+                {i < SKILLS.length - 1 ? <span className="sep"> · </span> : null}
               </span>
             ))}
           </p>
@@ -204,7 +194,7 @@ export default function V1Page() {
         </span>
         <span>
           V1 Gallery ·{" "}
-          <a href="/" style={{ color: "inherit", textDecoration: "none" }}>
+          <a href="/" className="v1-foot-link">
             versión principal ↗
           </a>
         </span>
