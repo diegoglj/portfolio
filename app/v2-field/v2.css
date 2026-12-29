@@ -1,21 +1,31 @@
 /* ============================================================
-   V2 FIELD — from-scratch skin built around the AsciiField
-   WebGL signature (cursor paints character trails, wander keeps
-   the field alive). Brand skin: warm OLED + gold, terminal voice.
+   V2 FIELD — el field manda.
+   AsciiField (WebGL2) es la estructura: el cursor pinta glifos
+   dorados que fluyen y se desvanecen. La página emerge SOBRE y
+   ALREDEDOR del field como paneles monospace con hairlines.
+   El field vive en dos momentos (apertura + firma); el resto
+   obedece sobre un wash CSS. Canvas decorativo: todo el
+   contenido vive en el DOM y se lee sin canvas.
+   Paleta: OLED cálido + rampa dorada. Tipo: Red Hat Display +
+   Roboto Mono (solo las de app/layout.tsx).
    Scoped under .v2-root.
    ============================================================ */
 
 .v2-root {
   --v2-bg: #0d0b09;
   --v2-ink-0: #f2eee3;
-  --v2-ink-1: #b8b2a6;
-  --v2-ink-3: #8a8375;
+  --v2-ink-1: #c9c2b4;
+  --v2-ink-2: #9a9284;
   --v2-gold: #c9a852;
-  --v2-hairline: rgba(255, 255, 255, 0.08);
+  --v2-gold-bright: #e8c97a;
+  --v2-green: #34d27b;
+  --v2-hairline: rgba(242, 238, 227, 0.1);
+  --v2-hairline-strong: rgba(242, 238, 227, 0.2);
+  --v2-panel: rgba(13, 11, 9, 0.78);
   --v2-display: var(--font-display), "Red Hat Display", sans-serif;
-  --v2-mono: var(--font-jetbrains), "JetBrains Mono", monospace;
-  --v2-serif: var(--font-instrument), "Instrument Serif", serif;
+  --v2-mono: var(--font-roboto-mono), "Roboto Mono", monospace;
 
+  position: relative;
   background: var(--v2-bg);
   color: var(--v2-ink-0);
   overflow-x: clip;
@@ -31,97 +41,192 @@
   color: inherit;
 }
 
-/* ---------- hero + field ---------- */
+/* foco visible para teclado */
+.v2-root a:focus-visible,
+.v2-root button:focus-visible {
+  outline: 2px solid var(--v2-gold-bright);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---------- wash del field (capa CSS, atmósfera del canvas) ---------- */
+.v2-wash {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(1100px 520px at 50% -6%, rgba(201, 168, 82, 0.1), transparent 62%),
+    radial-gradient(1100px 640px at 50% 104%, rgba(201, 168, 82, 0.09), transparent 62%),
+    linear-gradient(90deg, rgba(242, 238, 227, 0.025) 1px, transparent 1px);
+  background-size:
+    auto,
+    auto,
+    96px 100%;
+}
+
+/* ============================================================
+   HERO — el field es la experiencia full-viewport
+   ============================================================ */
 .v2-hero {
   position: relative;
-  min-height: 92vh;
+  min-height: 100vh;
+  min-height: 100dvh;
   overflow: clip;
   display: flex;
+  align-items: center;
 }
 
 .v2-field {
   z-index: 0;
 }
 
-.v2-hero-inner {
-  position: relative;
+/* marco hairline con ticks dorados en esquinas opuestas */
+.v2-frame {
+  position: absolute;
+  inset: 14px;
   z-index: 1;
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: clamp(96px, 16vh, 160px) 20px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 0;
+  border: 1px solid var(--v2-hairline);
+  pointer-events: none;
 }
 
-.v2-eyebrow {
+.v2-frame::before,
+.v2-frame::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--v2-gold);
+  border-style: solid;
+  border-width: 0;
+}
+
+.v2-frame::before {
+  top: -1px;
+  left: -1px;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+
+.v2-frame::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+}
+
+/* HUD mono arriba/abajo */
+.v2-hud {
+  position: absolute;
+  left: 32px;
+  right: 32px;
+  z-index: 2;
   display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: space-between;
+  gap: 16px;
   font-family: var(--v2-mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--v2-ink-1);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--v2-ink-2);
 }
 
-.v2-eyebrow i {
+.v2-hud-top {
+  top: 30px;
+}
+
+.v2-hud-bottom {
+  bottom: 30px;
+}
+
+.v2-hud-id i,
+.v2-role i {
+  font-style: normal;
+  color: var(--v2-gold);
+  padding: 0 2px;
+}
+
+.v2-hud-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.v2-hud-status i {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #34d27b;
+  background: var(--v2-green);
 }
 
-.v2-hero-inner h1 {
-  margin: 20px 0 0;
+/* columna de texto sobre el field, con scrim para contraste */
+.v2-hero-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 110px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: radial-gradient(
+    62% 78% at 38% 52%,
+    rgba(13, 11, 9, 0.72),
+    rgba(13, 11, 9, 0.28) 62%,
+    transparent 82%
+  );
+}
+
+.v2-name {
+  margin: 0;
   font-family: var(--v2-display);
   font-weight: 800;
-  font-size: clamp(56px, 10vw, 128px);
+  font-size: clamp(48px, 9.5vw, 124px);
   line-height: 0.95;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.04em;
+  color: var(--v2-ink-0);
 }
 
 .v2-role {
-  margin: 14px 0 0;
+  margin: 16px 0 0;
   font-family: var(--v2-mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--v2-gold);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--v2-gold-bright);
 }
 
 .v2-statement {
-  margin: 26px 0 0;
-  max-width: 620px;
-  font-size: 18px;
-  line-height: 1.55;
+  margin: 24px 0 0;
+  max-width: 58ch;
+  font-family: var(--v2-mono);
+  font-size: 14px;
+  line-height: 1.8;
   color: var(--v2-ink-1);
   text-wrap: pretty;
 }
 
 .v2-statement em {
-  font-family: var(--v2-serif);
-  font-style: italic;
-  color: var(--v2-gold);
+  font-style: normal;
+  color: var(--v2-gold-bright);
 }
 
 .v2-cta {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 36px;
+  margin-top: 34px;
 }
 
 .v2-btn {
   display: inline-flex;
   align-items: center;
   padding: 12px 18px;
-  border-radius: 10px;
-  font-size: 14px;
-  letter-spacing: -0.01em;
+  border-radius: 8px;
+  font-family: var(--v2-mono);
+  font-size: 13px;
+  letter-spacing: 0.02em;
   text-decoration: none;
   transition:
     background 160ms ease,
@@ -132,60 +237,103 @@
 .v2-btn-solid {
   background: var(--v2-gold);
   color: #17120a;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .v2-btn-solid:hover {
-  background: #dcb964;
+  background: var(--v2-gold-bright);
 }
 
 .v2-btn-ghost {
-  border: 1px solid var(--v2-hairline);
+  border: 1px solid var(--v2-hairline-strong);
   color: var(--v2-ink-1);
 }
 
 .v2-btn-ghost:hover {
   color: var(--v2-ink-0);
-  border-color: rgba(255, 255, 255, 0.22);
+  border-color: var(--v2-gold);
 }
 
-/* ---------- sections ---------- */
+.v2-hint {
+  font-family: var(--v2-mono);
+  font-size: 11px;
+  color: var(--v2-ink-2);
+}
+
+.v2-pause {
+  font-family: var(--v2-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--v2-ink-2);
+  background: transparent;
+  border: 1px solid var(--v2-hairline);
+  border-radius: 999px;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition:
+    color 160ms ease,
+    border-color 160ms ease;
+}
+
+.v2-pause:hover {
+  color: var(--v2-ink-0);
+  border-color: var(--v2-hairline-strong);
+}
+
+.v2-pause[aria-pressed="true"] {
+  color: var(--v2-gold-bright);
+  border-color: var(--v2-gold);
+}
+
+/* ============================================================
+   SECCIONES — paneles tight sobre el wash
+   ============================================================ */
 .v2-section {
+  position: relative;
+  z-index: 1;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 96px 20px 0;
+  padding: 88px 32px 0;
 }
 
 .v2-head {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 32px;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 28px;
 }
 
-.v2-head .num {
+.v2-head-label {
   font-family: var(--v2-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
+  font-size: 13px;
+  color: var(--v2-ink-0);
+  white-space: nowrap;
+}
+
+.v2-head-label::before {
+  content: "// ";
   color: var(--v2-gold);
 }
 
-.v2-head span:not(.num):not(.rule) {
+.v2-head-note {
   font-family: var(--v2-mono);
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--v2-ink-1);
+  font-size: 11px;
+  color: var(--v2-ink-2);
+  white-space: nowrap;
 }
 
-.v2-head .rule {
+.v2-rule {
   flex: 1;
   height: 1px;
   background: var(--v2-hairline);
+  align-self: center;
 }
 
-/* ---------- stack chips ---------- */
+/* ---------- stack ---------- */
 .v2-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -193,184 +341,183 @@
 
 .v2-chip {
   display: inline-flex;
-  padding: 8px 12px;
+  padding: 7px 12px;
   border: 1px solid var(--v2-hairline);
-  border-radius: 8px;
+  border-radius: 6px;
   font-family: var(--v2-mono);
   font-size: 11px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
   color: var(--v2-ink-1);
+  background: var(--v2-panel);
   transition:
     border-color 160ms ease,
     color 160ms ease;
 }
 
 .v2-chip:hover {
-  border-color: rgba(201, 168, 82, 0.5);
+  border-color: var(--v2-gold);
   color: var(--v2-ink-0);
 }
 
-/* ---------- services ---------- */
+/* ---------- proyectos ---------- */
+.v2-projects {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.v2-project {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+  border: 1px solid var(--v2-hairline);
+  border-radius: 10px;
+  background: var(--v2-panel);
+  transition: border-color 200ms ease;
+}
+
+.v2-project:hover {
+  border-color: var(--v2-gold);
+}
+
+.v2-project-meta {
+  font-family: var(--v2-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--v2-gold);
+}
+
+.v2-project-title {
+  margin: 0;
+  font-family: var(--v2-display);
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  color: var(--v2-ink-0);
+}
+
+.v2-project-tag {
+  margin-top: auto;
+  font-family: var(--v2-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--v2-ink-2);
+}
+
+/* ---------- servicios ---------- */
 .v2-services {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 10px;
 }
 
-@media (max-width: 760px) {
-  .v2-services {
-    grid-template-columns: 1fr;
-  }
-}
-
 .v2-service {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 26px;
+  gap: 10px;
+  padding: 24px;
   border: 1px solid var(--v2-hairline);
-  border-radius: 12px;
+  border-radius: 10px;
+  background: var(--v2-panel);
   transition: border-color 200ms ease;
 }
 
 .v2-service:hover {
-  border-color: rgba(201, 168, 82, 0.45);
+  border-color: var(--v2-gold);
 }
 
-.v2-service .num {
+.v2-service-num {
   font-family: var(--v2-mono);
   font-size: 11px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   color: var(--v2-gold);
 }
 
-.v2-service h3 {
+.v2-service-title {
   margin: 0;
   font-family: var(--v2-display);
   font-weight: 700;
-  font-size: 19px;
-  letter-spacing: -0.02em;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  color: var(--v2-ink-0);
 }
 
-.v2-service p {
+.v2-service-body {
   margin: 0;
+  font-family: var(--v2-display);
+  font-weight: 400;
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--v2-ink-1);
   text-wrap: pretty;
 }
 
-.v2-service .tag {
+.v2-service-tag {
   margin-top: auto;
   font-family: var(--v2-mono);
   font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--v2-ink-3);
+  letter-spacing: 0.06em;
+  color: var(--v2-ink-2);
 }
 
-/* ---------- process ---------- */
+/* ---------- proceso (secuencia: números grandes) ---------- */
 .v2-process {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
 }
 
 .v2-step {
   display: grid;
-  grid-template-columns: 64px 200px 1fr;
-  gap: 24px;
+  grid-template-columns: 72px 1fr;
+  gap: 20px;
   align-items: baseline;
   padding: 22px 0;
   border-top: 1px solid var(--v2-hairline);
 }
 
-@media (max-width: 760px) {
-  .v2-step {
-    grid-template-columns: 44px 1fr;
-  }
-  .v2-step p {
-    grid-column: 2;
-  }
+.v2-step:last-child {
+  border-bottom: 1px solid var(--v2-hairline);
 }
 
-.v2-step .num {
+.v2-step-num {
   font-family: var(--v2-display);
   font-weight: 800;
-  font-size: 24px;
+  font-size: 26px;
   letter-spacing: -0.02em;
-  color: var(--v2-ink-3);
+  color: var(--v2-gold);
 }
 
-.v2-step h3 {
+.v2-step-title {
   margin: 0;
   font-family: var(--v2-display);
   font-weight: 700;
   font-size: 17px;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
+  color: var(--v2-ink-0);
 }
 
-.v2-step p {
-  margin: 0;
+.v2-step-text {
+  margin: 8px 0 0;
+  font-family: var(--v2-display);
+  font-weight: 400;
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--v2-ink-1);
   text-wrap: pretty;
 }
 
-/* ---------- terminal panel ---------- */
-.v2-term {
-  border: 1px solid var(--v2-hairline);
-  border-radius: 12px;
-  overflow: hidden;
-  background: rgba(255, 255, 255, 0.015);
-}
-
-.v2-term-bar {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--v2-hairline);
-  font-family: var(--v2-mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  color: var(--v2-ink-3);
-}
-
-.v2-term-bar .cmd {
-  color: var(--v2-gold);
-}
-
-.v2-term-out {
-  margin: 0;
-  padding: 20px 22px;
-  overflow-x: auto;
-  font-family: var(--v2-mono);
-  font-size: 12.5px;
-  line-height: 1.8;
-  color: var(--v2-ink-1);
-  white-space: pre;
-}
-
-.v2-term-out .k {
-  color: var(--v2-gold);
-}
-
-.v2-term-out .s {
-  color: var(--v2-ink-0);
-}
-
-/* ---------- credentials ---------- */
+/* ---------- credenciales ---------- */
 .v2-creds {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   column-gap: 48px;
-}
-
-@media (max-width: 760px) {
-  .v2-creds {
-    grid-template-columns: 1fr;
-  }
 }
 
 .v2-cred {
@@ -381,61 +528,86 @@
   border-top: 1px solid var(--v2-hairline);
 }
 
-.v2-cred .title {
+.v2-cred-title {
+  font-family: var(--v2-display);
+  font-weight: 400;
   font-size: 14px;
   line-height: 1.4;
   color: var(--v2-ink-1);
 }
 
-.v2-cred .meta {
+.v2-cred-meta {
   font-family: var(--v2-mono);
   font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--v2-ink-3);
+  letter-spacing: 0.06em;
+  color: var(--v2-ink-2);
 }
 
-/* ---------- closing CTA ---------- */
-.v2-cta-section {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 140px 20px 96px;
+/* ============================================================
+   CIERRE — el field vuelve como firma tras el CTA
+   ============================================================ */
+.v2-closing {
+  position: relative;
+  margin-top: 120px;
+  min-height: 72vh;
+  overflow: clip;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
 }
 
-.v2-cta-section .question {
-  font-family: var(--v2-mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--v2-ink-3);
+.v2-closing-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+  padding: 96px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: radial-gradient(
+    70% 80% at 50% 50%,
+    rgba(13, 11, 9, 0.82),
+    rgba(13, 11, 9, 0.4) 65%,
+    transparent 85%
+  );
 }
 
-.v2-cta-section h2 {
+.v2-question {
+  font-family: var(--v2-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--v2-gold-bright);
+}
+
+.v2-word {
   margin: 16px 0 0;
   font-family: var(--v2-display);
   font-weight: 800;
-  font-size: clamp(60px, 13vw, 160px);
+  font-size: clamp(56px, 12vw, 148px);
   line-height: 0.92;
   letter-spacing: -0.05em;
+  color: var(--v2-ink-0);
 }
 
-.v2-cta-section .note {
-  margin: 28px auto 0;
-  max-width: 520px;
+.v2-note {
+  margin: 26px auto 0;
+  max-width: 52ch;
+  font-family: var(--v2-display);
+  font-weight: 400;
   font-size: 14px;
-  line-height: 1.65;
+  line-height: 1.7;
   color: var(--v2-ink-1);
   text-wrap: pretty;
 }
 
 .v2-cta-row {
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 18px;
-  margin-top: 32px;
+  margin-top: 30px;
 }
 
 .v2-quiet {
@@ -445,10 +617,9 @@
 
 .v2-quiet a {
   font-family: var(--v2-mono);
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--v2-ink-3);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--v2-ink-2);
   text-decoration: none;
   transition: color 160ms ease;
 }
@@ -459,9 +630,11 @@
 
 /* ---------- footer ---------- */
 .v2-footer {
+  position: relative;
+  z-index: 1;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 28px 20px 40px;
+  padding: 28px 32px 40px;
   display: flex;
   justify-content: space-between;
   gap: 16px;
@@ -469,9 +642,8 @@
   border-top: 1px solid var(--v2-hairline);
   font-family: var(--v2-mono);
   font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--v2-ink-3);
+  letter-spacing: 0.06em;
+  color: var(--v2-ink-2);
 }
 
 .v2-foot-link {
@@ -481,4 +653,77 @@
 
 .v2-foot-link:hover {
   color: var(--v2-ink-0);
+}
+
+/* ============================================================
+   RESPONSIVE 390 / 1440
+   ============================================================ */
+@media (max-width: 1000px) {
+  .v2-projects {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .v2-hud {
+    left: 20px;
+    right: 20px;
+  }
+
+  .v2-hud-top {
+    top: 22px;
+  }
+
+  .v2-hud-bottom {
+    bottom: 22px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .v2-hero-inner {
+    padding: 120px 20px 140px;
+  }
+
+  .v2-section {
+    padding: 64px 20px 0;
+  }
+
+  .v2-head {
+    flex-wrap: wrap;
+  }
+
+  .v2-head-note {
+    white-space: normal;
+  }
+
+  .v2-projects,
+  .v2-services,
+  .v2-creds {
+    grid-template-columns: 1fr;
+  }
+
+  .v2-step {
+    grid-template-columns: 44px 1fr;
+  }
+
+  .v2-closing-inner {
+    padding: 80px 20px;
+  }
+
+  .v2-footer {
+    padding: 24px 20px 36px;
+  }
+}
+
+/* ============================================================
+   REDUCED MOTION — sin loops; el field ya se apaga solo
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .v2-root *,
+  .v2-root *::before,
+  .v2-root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

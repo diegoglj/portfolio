@@ -4,7 +4,7 @@ import V2Page from "@/components/versions/v2/V2Page";
 export const metadata = {
   title: "Juan Diego · AI Full Stack — V2 Field",
   description:
-    "Versión Field del portafolio de Juan Diego: firma AsciiField (WebGL) donde el cursor pinta caracteres que fluyen y se desvanecen.",
+    "Versión Field del portafolio de Juan Diego: el campo AsciiField (WebGL) manda — el cursor pinta glifos dorados y el contenido emerge como paneles monospace sobre su wash.",
 };
 
 export default function V2FieldRoute() {
