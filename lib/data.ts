@@ -250,6 +250,20 @@ export const V6_HEADINGS = {
   credentials: "Credenciales que respaldan el stack",
 };
 
+/* V4 Wordmark — the hero wordmark is the name in caps (Your Creative's
+   giant-wordmark move). The living ribbon carries no copy: only the
+   reference's tone shift. */
+export const V4_WORDMARK = "JUAN DIEGO";
+
+/* V5 Incubator — hero circle stats. Values are real counts derived
+   from the arrays above (no placeholder metrics). */
+export const V5_STATS = [
+  { value: String(PROJECTS.length), label: "paradas" },
+  { value: String(SERVICES.length), label: "servicios" },
+  { value: String(CREDENTIALS.length), label: "credenciales" },
+  { value: String(SKILLS.length), label: "stack" },
+] as const;
+
 /* Giant closing CTA — the "HABLEMOS" move */
 export const HABLEMOS = {
   question: "¿Trabajamos juntos?",
