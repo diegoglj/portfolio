@@ -38,8 +38,10 @@ export default function Skills() {
       </div>
 
       <p className="intro-para" data-skew>
-        El stack real, no el aspiracional. Arrástralo: la física lo suelta y
-        el reset lo devuelve a orden.
+        El stack real, no el aspiracional — 34 keywords curadas del graph de
+        LinkedIn. Arrástralo: la física lo suelta y el reset lo devuelve a
+        orden. Los últimos tres son el legado: Fortran, CFD y modelado
+        matemático de la UIS.
       </p>
 
       {near ? (

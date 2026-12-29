@@ -49,21 +49,51 @@ export const METRICS = [
   { value: "15+", label: "entregas enterprise" },
 ];
 
+/* Curated from the real LinkedIn skills graph (experience + courses),
+   grouped mentally as: ML core · AI stack · front · back · infra · data
+   · physics legacy. Mono labels in English to match the terminal voice. */
 export const SKILLS = [
+  /* ML core */
   "Python",
   "PyTorch",
-  "FastAPI",
+  "Deep Learning",
+  "CNN",
+  "NLP",
+  /* AI stack */
+  "LLM",
+  "RAG",
+  "LangChain",
+  "AI Agents",
+  "Vector DB",
+  "MLOps",
+  "LLMOps",
+  "MLflow",
+  /* front */
   "React",
-  "TypeScript",
   "Next.js",
   "Angular",
+  "TypeScript",
+  /* back */
+  "Django",
+  "Flask",
+  "C#",
+  /* infra */
   "Azure",
+  "Azure ML",
+  "AWS",
   "Docker",
+  "Linux",
+  "CI/CD",
+  /* data */
   "PostgreSQL",
-  "RAG",
-  "LLM Agents",
-  "Fine-tuning",
-  "MLOps",
+  "Redis",
+  "Pandas",
+  "NumPy",
+  "Tableau",
+  /* physics legacy — where the modeling instinct comes from */
+  "Fortran",
+  "CFD",
+  "Math Modeling",
 ];
 
 export const SERVICES = [
