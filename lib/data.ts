@@ -127,9 +127,9 @@ export const TERMINAL = {
     { key: "name", value: "Juan Diego" },
     { key: "role", value: "AI Full Stack Engineer" },
     { key: "company", value: "Creai" },
-    { key: "path", value: "Physics @ UIS → ML Engineer @ UIS → AI Full Stack @ Creai" },
+    { key: "path", value: "Physics → ML Engineer → AI Full Stack" },
     { key: "base", value: "Bucaramanga, CO" },
-    { key: "focus", value: "RAG · agents · fine-tuning · data → production" },
+    { key: "focus", value: "RAG · agents · fine-tuning · MLOps" },
     { key: "status", value: "open to freelance" },
   ],
 };

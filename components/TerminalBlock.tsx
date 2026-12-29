@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { TERMINAL } from "@/lib/data";
 
 const P = ({ children }: { children: React.ReactNode }) => (
@@ -10,45 +10,45 @@ const P = ({ children }: { children: React.ReactNode }) => (
 /* TerminalBlock — a shell that types `node developer.js` character by
    character, then prints a strict-JSON profile: quoted keys (gold),
    string values (green), structural punctuation (grey). Reduced motion
-   gets the finished terminal immediately. */
+   gets the finished terminal immediately.
+
+   Typing writes through refs, not state: the ~1s type-on never
+   re-renders the React tree. */
 export default function TerminalBlock() {
-  const [typed, setTyped] = useState("");
-  const [done, setDone] = useState(false);
-  const rafRef = useRef(0);
+  const typedRef = useRef<HTMLSpanElement>(null);
+  const cursorRef = useRef<HTMLSpanElement>(null);
   const outRef = useRef<HTMLPreElement>(null);
 
   useEffect(() => {
     const cmd = TERMINAL.command;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const finish = () => {
+      if (cursorRef.current) cursorRef.current.style.display = "none";
+      if (outRef.current) outRef.current.style.opacity = "1";
+    };
+
     if (reduced) {
-      setTyped(cmd);
-      setDone(true);
+      if (typedRef.current) typedRef.current.textContent = cmd;
+      finish();
       return;
     }
 
     const start = performance.now();
     const PER_CHAR = 55;
+    let raf = 0;
     const frame = (t: number) => {
       const n = Math.min(cmd.length, Math.floor((t - start) / PER_CHAR));
-      setTyped(cmd.slice(0, n));
+      if (typedRef.current) typedRef.current.textContent = cmd.slice(0, n);
       if (n < cmd.length) {
-        rafRef.current = requestAnimationFrame(frame);
+        raf = requestAnimationFrame(frame);
       } else {
-        setDone(true);
+        finish();
       }
     };
-    rafRef.current = requestAnimationFrame(frame);
-    return () => cancelAnimationFrame(rafRef.current);
+    raf = requestAnimationFrame(frame);
+    return () => cancelAnimationFrame(raf);
   }, []);
-
-  /* Fade the output in once the command finishes typing. */
-  useEffect(() => {
-    if (!done || !outRef.current) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) return;
-    /* gsap would need an import here; a CSS class transition is enough */
-    outRef.current.style.opacity = "1";
-  }, [done]);
 
   const lines = TERMINAL.lines;
 
@@ -69,14 +69,14 @@ export default function TerminalBlock() {
           <span className="term-prompt-dir">
             {TERMINAL.prompt}:{TERMINAL.dir}$
           </span>
-          <span className="term-typed">{typed}</span>
-          {!done && <span className="terminal-cursor" aria-hidden="true" />}
+          <span ref={typedRef} className="term-typed" />
+          <span ref={cursorRef} className="terminal-cursor" aria-hidden="true" />
         </div>
 
         <pre
           ref={outRef}
           className="term-output"
-          style={{ opacity: done ? 1 : 0, transition: "opacity 400ms ease" }}
+          style={{ opacity: 0, transition: "opacity 400ms ease" }}
           aria-label="Profile output"
         >
           <P>{"{"}</P>

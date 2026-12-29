@@ -1022,73 +1022,49 @@ html.build-active .cursor-reticle {
   position: fixed;
   top: 0;
   left: 0;
-  width: 22px;
-  height: 22px;
   z-index: var(--z-build);
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.2s var(--ease-out-expo);
+  will-change: transform;
 }
 
 .ghost-cursor.is-on {
   opacity: 1;
 }
 
-.gc-corner {
+/* Figma-style arrow + name flag */
+.gc-arrow {
+  display: block;
+  width: 14px;
+  height: 18px;
+}
+
+.gc-arrow path {
+  fill: var(--accent);
+  stroke: var(--surface-0);
+  stroke-width: 1;
+}
+
+.gc-flag {
   position: absolute;
-  width: 6px;
-  height: 6px;
-  border: 0 solid var(--accent);
-}
-
-.gc-tl {
-  top: 0;
-  left: 0;
-  border-top-width: 1px;
-  border-left-width: 1px;
-}
-
-.gc-tr {
-  top: 0;
-  right: 0;
-  border-top-width: 1px;
-  border-right-width: 1px;
-}
-
-.gc-bl {
-  bottom: 0;
-  left: 0;
-  border-bottom-width: 1px;
-  border-left-width: 1px;
-}
-
-.gc-br {
-  bottom: 0;
-  right: 0;
-  border-bottom-width: 1px;
-  border-right-width: 1px;
-}
-
-.gc-dot {
-  position: absolute;
-  top: 9px;
-  left: 9px;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
+  left: 11px;
+  top: 14px;
   background: var(--accent);
-}
-
-.gc-label {
-  position: absolute;
-  bottom: calc(100% + 6px);
-  left: 0;
+  color: var(--surface-0);
   font-family: var(--font-jetbrains), monospace;
   font-size: 9px;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  padding: 2px 7px;
+  border-radius: 5px;
   white-space: nowrap;
+}
+
+.build-handle {
+  fill: var(--accent);
+  stroke: var(--surface-0);
+  stroke-width: 1;
 }
 
 /* ============================================================

@@ -3,20 +3,21 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 
-/* Ghost-cursor "interface construction":
-   - On entry: once the hero entrance settles, an autonomous cursor
-     traces construction strokes around the header rule, the hero
-     eyebrow, the name underline and the primary CTA — then the
-     strokes fade and the interface stands on its own.
-   - On scroll: each section label's hairline rule is redrawn by the
-     cursor as the section enters the viewport (once per section).
+/* Figma-style multiplayer build: a named ghost cursor ("DIEGO") walks
+   the page placing interface items. On entry, each hero element gets a
+   selection frame with corner handles while it settles into place — the
+   read is "someone is adding these items to the canvas". On scroll, each
+   section's hairline rule is traced as it enters view.
 
    The native cursor AND the detection reticle yield (.build-active)
-   while a stroke is being traced, so only one pointer exists at a
-   time. Disabled for coarse pointers and reduced motion. */
+   while a stroke is being traced, so only one pointer exists at a time.
+   Disabled for coarse pointers and reduced motion. */
 
 const SVG_NS = "http://www.w3.org/2000/svg";
-const HALF = 11; // half the 22px cursor box — centers it on a point
+const CURSOR_NAME = "DIEGO";
+/* Arrow tip sits at (1,1) of the 14×18 svg — offset so the tip lands
+   exactly on the target point. */
+const TIP = 1;
 
 export default function CursorBuild() {
   const svgRef = useRef<SVGSVGElement>(null);
@@ -33,6 +34,7 @@ export default function CursorBuild() {
 
     let busy = false; // load sequence or a scroll draw is running
     const strokes: SVGPathElement[] = [];
+    const handles: SVGRectElement[] = [];
 
     const setActive = (on: boolean) => {
       document.documentElement.classList.toggle("build-active", on);
@@ -50,90 +52,92 @@ export default function CursorBuild() {
       return p;
     };
 
+    const addHandle = (x: number, y: number) => {
+      const r = document.createElementNS(SVG_NS, "rect");
+      r.setAttribute("x", `${x - 2.5}`);
+      r.setAttribute("y", `${y - 2.5}`);
+      r.setAttribute("width", "5");
+      r.setAttribute("height", "5");
+      r.setAttribute("class", "build-handle");
+      r.setAttribute("opacity", "0");
+      svg.appendChild(r);
+      handles.push(r);
+      return r;
+    };
+
     const linePath = (x1: number, y1: number, x2: number, y2: number) =>
       `M ${x1} ${y1} L ${x2} ${y2}`;
 
     const rectPath = (x: number, y: number, w: number, h: number) =>
       `M ${x} ${y} H ${x + w} V ${y + h} H ${x} Z`;
 
-    /* ── Entry sequence ─────────────────────────────────────────── */
-    const header = document.querySelector(".site-header");
-    const eyebrow = document.querySelector(".hero-eyebrow");
-    const name = document.querySelector(".hero-name-split");
-    const cta = document.querySelector(".hero-cta-row .cta-primary");
-    if (!header || !eyebrow || !name || !cta) return;
+    /* ── Selection frame: gold rect + corner handles + settle pulse ── */
+    const frame = (el: Element, tl: gsap.core.Timeline) => {
+      const r = el.getBoundingClientRect();
+      const pad = 6;
+      const x = r.left - pad;
+      const y = r.top - pad;
+      const w = r.width + pad * 2;
+      const h = r.height + pad * 2;
 
-    const hr = header.getBoundingClientRect();
-    const er = eyebrow.getBoundingClientRect();
-    const nr = name.getBoundingClientRect();
-    const cr = cta.getBoundingClientRect();
-    const vw = window.innerWidth;
+      const rect = addStroke(rectPath(x, y, w, h), 2 * (w + h));
+      const hs = [
+        addHandle(x, y),
+        addHandle(x + w, y),
+        addHandle(x, y + h),
+        addHandle(x + w, y + h),
+      ];
+
+      tl.to(cursor, { x: x - TIP, y: y - TIP, duration: 0.3, ease: "power2.inOut" });
+      tl.to(rect, { strokeDashoffset: 0, duration: 0.28, ease: "power2.out" }, "-=0.15");
+      tl.to(hs, { opacity: 1, duration: 0.14, stagger: 0.03 }, "-=0.1");
+      /* the item "lands" as the frame confirms it */
+      tl.fromTo(
+        el,
+        { opacity: 0.55, scale: 0.99 },
+        { opacity: 1, scale: 1, duration: 0.4, ease: "power2.out" },
+        "<",
+      );
+      tl.to({}, { duration: 0.35 });
+      tl.to([rect, ...hs], { opacity: 0, duration: 0.25, ease: "power1.out" });
+      tl.call(() => {
+        rect.remove();
+        hs.forEach((hEl) => hEl.remove());
+      });
+    };
+
+    /* ── Entry sequence: DIEGO places the hero items ─────────────── */
+    const targets = [".hero-eyebrow", ".hero-name-split", ".hero-cta-row"]
+      .map((s) => document.querySelector(s))
+      .filter((el): el is Element => el !== null);
+    if (!targets.length) return;
 
     busy = true;
     gsap.set(cursor, { x: -60, y: -60 });
 
     const tl = gsap.timeline({
-      delay: 1.2, // let the hero entrance settle first
+      delay: 1.6, // let the hero entrance finish first
       onComplete: () => {
         strokes.forEach((p) => p.remove());
+        handles.forEach((h) => h.remove());
         strokes.length = 0;
+        handles.length = 0;
         setActive(false);
         busy = false;
       },
     });
 
     tl.call(() => setActive(true));
-
-    /* One step: glide the cursor to the stroke start, then trace it. */
-    const step = (
-      x: number,
-      y: number,
-      d: string,
-      len: number,
-      moveDur = 0.35,
-      drawDur = 0.5,
-    ) => {
-      tl.to(cursor, { x: x - HALF, y: y - HALF, duration: moveDur, ease: "power2.inOut" });
-      const p = addStroke(d, len);
-      tl.to(p, { strokeDashoffset: 0, duration: drawDur, ease: "power2.out" }, "-=0.28");
-    };
-
-    /* 1 — hairline under the header */
-    const hY = hr.bottom + 8;
-    step(24, hY, linePath(24, hY, vw - 24, hY), vw - 48, 0.45, 0.55);
-
-    /* 2 — frame the availability eyebrow */
-    step(
-      er.left,
-      er.top,
-      rectPath(er.left, er.top, er.width, er.height),
-      2 * (er.width + er.height),
-    );
-
-    /* 3 — underline the name */
-    const nY = nr.bottom + 12;
-    step(nr.left, nY, linePath(nr.left, nY, nr.left + nr.width, nY), nr.width, 0.4, 0.6);
-
-    /* 4 — frame the primary CTA */
-    step(
-      cr.left,
-      cr.top,
-      rectPath(cr.left, cr.top, cr.width, cr.height),
-      2 * (cr.width + cr.height),
-    );
-
-    /* hold, dissolve, exit */
-    tl.to({}, { duration: 0.5 });
-    tl.to(strokes, {
-      opacity: 0,
+    for (const el of targets) frame(el, tl);
+    tl.to(cursor, {
+      x: window.innerWidth + 60,
+      y: -60,
       duration: 0.45,
-      ease: "power1.out",
-      stagger: 0.05,
+      ease: "power2.in",
     });
-    tl.to(cursor, { x: vw + 60, y: -60, duration: 0.5, ease: "power2.in" }, "<");
     tl.call(() => setActive(false));
 
-    /* ── Scroll draws: section rules traced as they enter view ──── */
+    /* ── Scroll draws: section rules traced as they enter view ────── */
     const drawn = new WeakSet<Element>();
     const io = new IntersectionObserver(
       (entries) => {
@@ -166,13 +170,13 @@ export default function CursorBuild() {
             },
           });
           tl2.to(cursor, {
-            x: r.left - HALF,
-            y: y - HALF,
+            x: r.left - TIP,
+            y: y - TIP,
             duration: 0.25,
             ease: "power2.inOut",
           });
           tl2.to(p, { strokeDashoffset: 0, duration: 0.4, ease: "power2.out" }, "-=0.1");
-          tl2.to({}, { duration: 0.35 }); // hold before dissolving
+          tl2.to({}, { duration: 0.35 });
         }
       },
       { threshold: 0.6 },
@@ -183,6 +187,7 @@ export default function CursorBuild() {
       tl.kill();
       io.disconnect();
       strokes.forEach((p) => p.remove());
+      handles.forEach((h) => h.remove());
       setActive(false);
       busy = false;
     };
@@ -192,12 +197,10 @@ export default function CursorBuild() {
     <>
       <svg ref={svgRef} className="build-overlay" aria-hidden="true" />
       <div ref={cursorRef} className="ghost-cursor" aria-hidden="true">
-        <span className="gc-corner gc-tl" />
-        <span className="gc-corner gc-tr" />
-        <span className="gc-corner gc-bl" />
-        <span className="gc-corner gc-br" />
-        <span className="gc-dot" />
-        <span className="gc-label">BUILD</span>
+        <svg className="gc-arrow" viewBox="0 0 14 18" width="14" height="18">
+          <path d="M1 1 L1 14.6 L4.4 11.6 L6.6 17 L9.3 15.9 L7.1 10.6 L11.6 10.6 Z" />
+        </svg>
+        <span className="gc-flag">{CURSOR_NAME}</span>
       </div>
     </>
   );
