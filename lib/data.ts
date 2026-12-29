@@ -34,7 +34,6 @@ export const STATEMENT_HEADLINE: { text: string; italic?: boolean }[] = [
   { text: "física", italic: true },
   { text: " a la IA que se " },
   { text: "despliega", italic: true },
-  { text: "." },
 ];
 
 export const ABOUT_PARAS = [

@@ -28,12 +28,14 @@ export default function Contact() {
           <a className="cta-btn cta-primary" href={`mailto:${CONTACT.email}`}>
             {CONTACT.email}
           </a>
-          <a className="cta-btn" href={CONTACT.github} rel="noopener">
-            GitHub ↗
-          </a>
-          <a className="cta-btn" href={CONTACT.linkedin} rel="noopener">
-            LinkedIn ↗
-          </a>
+          <span className="contact-links">
+            <a href={CONTACT.github} rel="noopener">
+              GitHub ↗
+            </a>
+            <a href={CONTACT.linkedin} rel="noopener">
+              LinkedIn ↗
+            </a>
+          </span>
         </div>
       </div>
     </section>
