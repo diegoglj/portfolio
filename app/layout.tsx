@@ -1,46 +1,50 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, JetBrains_Mono, Instrument_Serif } from "next/font/google";
+import SmoothScroll from "@/components/SmoothScroll";
+import CursorReticle from "@/components/CursorReticle";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const jetbrains = JetBrains_Mono({
+  variable: "--font-jetbrains",
   subsets: ["latin"],
+});
+
+const instrument = Instrument_Serif({
+  variable: "--font-instrument",
+  subsets: ["latin"],
+  weight: "400",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://diegoglj.dev"),
-  title: "Diego · Dev & ML Engineer",
+  title: "Juan Diego · AI Full Stack Engineer",
   description:
-    "Ingeniero de software y machine learning. Sistemas que van a producción, decisiones que se explican. Portfolio y contacto.",
+    "De la física a la IA enterprise: sistemas que se despliegan, se evalúan y se sostienen. Portfolio y contacto.",
   openGraph: {
-    title: "Diego · Dev & ML Engineer",
+    title: "Juan Diego · AI Full Stack Engineer",
     description:
-      "Sistemas de software y ML que van a producción. Código que se sostiene, decisiones que se explican.",
+      "De la física a la IA enterprise: sistemas que se despliegan, se evalúan y se sostienen.",
     url: "https://diegoglj.dev",
     siteName: "diegoglj.dev",
-    locale: "es_MX",
+    locale: "es_CO",
     type: "website",
-  },
+    },
 };
-
-// Anti-FOUC: apply the stored (or system) theme before first paint.
-const themeScript =
-  "(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark')}}catch(e){}})();";
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-      suppressHydrationWarning
+      className={`${jakarta.variable} ${jetbrains.variable} ${instrument.variable}`}
     >
-      <body className="min-h-full flex flex-col">
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      <body>
+        <SmoothScroll />
+        <CursorReticle />
         {children}
       </body>
     </html>

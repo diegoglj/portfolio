@@ -1,25 +1,25 @@
-import { Header } from "@/components/Header";
-import { Hero } from "@/components/Hero";
-import { Metrics } from "@/components/Metrics";
-import { About } from "@/components/About";
-import { Stack } from "@/components/Stack";
-import { Impact } from "@/components/Impact";
-import { CTA } from "@/components/CTA";
-import { Footer } from "@/components/Footer";
+import Header from "@/components/Header";
+import Hero from "@/components/Hero";
+import About from "@/components/sections/About";
+import Skills from "@/components/sections/Skills";
+import EnterpriseAI from "@/components/sections/EnterpriseAI";
+import Contact from "@/components/sections/Contact";
+import Footer from "@/components/Footer";
+import ScrollVelocitySkew from "@/components/ScrollVelocitySkew";
 
 export default function Home() {
   return (
     <>
       <Header />
-      <main className="flex-1">
+      <main>
         <Hero />
-        <Metrics />
         <About />
-        <Stack />
-        <Impact />
-        <CTA />
+        <Skills />
+        <EnterpriseAI />
+        <Contact />
       </main>
       <Footer />
+      <ScrollVelocitySkew />
     </>
   );
 }
