@@ -1,0 +1,22 @@
+/* ============================================================
+   V12 LONG EXPOSURE — CSS mínimo de la ruta.
+
+   El template (components/versions/v12/long-exposure.tsx) inyecta
+   su propio <style> interno (LX_CSS) y trae todo namespaced:
+   - clases con prefijo lx-* (ningún selector global sin prefijo —
+     verificado leyendo LX_CSS, líneas ~1854-2240 del archivo);
+   - resets y tokens scopeados a .lx-root;
+   - keyframes lx-* y container "lx" con nombres únicos;
+   - guard prefers-reduced-motion intacto del fuente.
+   Por eso NO se extrajo a este archivo ni se scopeó con @scope
+   (patrón shipped-with-framer): no hay reglas globales que aislar.
+
+   Aquí solo va el aislamiento del host:
+   - .v12-root crea un contexto de aislamiento (isolation) para que
+     nada del host (Lenis, CursorReticle/CursorBuild, Tailwind
+     preflight de globals.css) cruce hacia el template ni al revés.
+   ============================================================ */
+
+.v12-root {
+  isolation: isolate;
+}
