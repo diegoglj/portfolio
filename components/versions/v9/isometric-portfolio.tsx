@@ -64,7 +64,7 @@ const GLYPHS: { [ch: string]: string } = {
 type Pt = [number, number]
 /* Minimal shapes shared by the canvas context and the SVG recorder. */
 type Ctx = {
-  fillStyle: string; strokeStyle: string; lineWidth: number; globalAlpha: number
+  fillStyle: string | CanvasGradient | CanvasPattern; strokeStyle: string | CanvasGradient | CanvasPattern; lineWidth: number; globalAlpha: number
   beginPath(): void; moveTo(x: number, y: number): void; lineTo(x: number, y: number): void; closePath(): void
   fill(rule?: string): void; stroke(): void
 }
@@ -530,6 +530,7 @@ function runMark(root: HTMLElement, word: string, drawIn: boolean, on: { ready: 
       where = f > 0.97 ? "foot" : p < 0.04 && t >= T.pull - 0.3 ? "hero" : ""
     }
     cam = camera(pose.yaw, pose.pitch, pose.u, pose.x, pose.y, plan.w / 2, plan.d / 2, pose.z)
+    const cam0 = cam // assigned above; closures below cannot see the narrowing of cam
     ctx.setTransform(D, 0, 0, D, 0, 0); ctx.clearRect(0, 0, W, H); ctx.lineJoin = "round"; ctx.lineCap = "round"
     // the footer copy scrolls under the header, and so must the mark that stands in it
     if (where === "foot" && pose.y - 4 * pose.u < H) { ctx.beginPath(); ctx.rect(0, head, W, H - head); ctx.save(); ctx.clip() } else ctx.save()
@@ -540,7 +541,7 @@ function runMark(root: HTMLElement, word: string, drawIn: boolean, on: { ready: 
       for (const k of keep) ctx.rect(k.x - 10, k.y - 6, k.w + 20, k.h + 12)
       ctx.clip("evenodd")
       ctx.beginPath(); ctx.setLineDash([5, 6]); ctx.strokeStyle = colors.dim; ctx.globalAlpha = 0.5 * dashA; ctx.lineWidth = 1
-      const ray = (x: number, yy: number, dx: number, dy: number) => { const a = cam.at(x, yy, 0), b = cam.at(x + dx * far * g, yy + dy * far * g, 0); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]) }
+      const ray = (x: number, yy: number, dx: number, dy: number) => { const a = cam0.at(x, yy, 0), b = cam0.at(x + dx * far * g, yy + dy * far * g, 0); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]) }
       for (const yy of [0, plan.d]) { ray(0, yy, -1, 0); ray(plan.w, yy, 1, 0) }
       for (const x of [0, plan.w]) { ray(x, 0, 0, -1); ray(x, plan.d, 0, 1) }
       ctx.stroke(); ctx.restore()
@@ -554,7 +555,7 @@ function runMark(root: HTMLElement, word: string, drawIn: boolean, on: { ready: 
       ctx.stroke(); ctx.restore()
     }
     const now = performance.now()
-    const order = plan.letters.map((l, i) => ({ l, i })).sort((a, b) => cam.depth(a.l.x, a.l.y) - cam.depth(b.l.x, b.l.y) || b.l.x - a.l.x)
+    const order = plan.letters.map((l, i) => ({ l, i })).sort((a, b) => cam0.depth(a.l.x, a.l.y) - cam0.depth(b.l.x, b.l.y) || b.l.x - a.l.x)
     const step = Math.max(0.115, 4.4 / (where === "foot" || f > 0 ? P.foot.u : heroU)), highs: number[] = []
     for (const { l, i } of order) {
       const v = live[i], traced = span(t, T.trace + i * 0.09, T.trace + 0.95 + i * 0.09)
@@ -575,18 +576,18 @@ function runMark(root: HTMLElement, word: string, drawIn: boolean, on: { ready: 
       let h = v.h + v.lift * 0.32
       for (const g of pings) h -= ripple((now - g.t) / 1000, Math.abs(g.i - i)) * 0.62
       h = Math.max(0.05, h); highs[i] = h
-      drawLetter(ctx, l, h, v.hot, cam, colors, { solid, hatchA, step, line })
+      drawLetter(ctx, l, h, v.hot, cam0, colors, { solid, hatchA, step, line })
     }
     // the dimension that measures the letter in hand
     plan.letters.forEach((l, i) => {
       const a = live[i].dimA * dims
       if (a < 0.01 || !highs[i]) return
       const back = l.y + 5 < plan.d, h = highs[i], x = back ? l.x : l.x + 4, y0 = back ? l.y : l.y + 5, s = back ? -1 : 1
-      const edge = cam.at(x, y0, 0)[0], free = back ? 9 : (W - 54 - edge) / (cam.u * cam.sa), tight = free < 0.7
-      const reach = tight ? 0.7 : Math.min(free, Math.max(4.2, 30 / cam.u)), A = cam.at(x, y0 + s * reach, 0), B = cam.at(x, y0 + s * reach, h)
+      const edge = cam0.at(x, y0, 0)[0], free = back ? 9 : (W - 54 - edge) / (cam0.u * cam0.sa), tight = free < 0.7
+      const reach = tight ? 0.7 : Math.min(free, Math.max(4.2, 30 / cam0.u)), A = cam0.at(x, y0 + s * reach, 0), B = cam0.at(x, y0 + s * reach, h)
       ctx.globalAlpha = a; ctx.strokeStyle = colors.hot; ctx.lineWidth = 1.25; ctx.beginPath()
       const foot = l.loops[0].filter((k) => k[0] === (back ? 0 : 4)).map((k) => k[1]), y1 = foot.length ? l.y + (back ? Math.min(...foot) : Math.max(...foot)) : y0
-      for (const z of [0, h]) { const m = cam.at(x, z || back ? y0 + s * (reach - 0.35) : y1 + s * 0.25, z), e = cam.at(x, y0 + s * (reach + 0.3), z); ctx.moveTo(m[0], m[1]); ctx.lineTo(e[0], e[1]) }
+      for (const z of [0, h]) { const m = cam0.at(x, z || back ? y0 + s * (reach - 0.35) : y1 + s * 0.25, z), e = cam0.at(x, y0 + s * (reach + 0.3), z); ctx.moveTo(m[0], m[1]); ctx.lineTo(e[0], e[1]) }
       ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1])
       for (const e of [A, B]) { ctx.moveTo(e[0] - 4, e[1] + 4); ctx.lineTo(e[0] + 4, e[1] - 4) }
       ctx.stroke()
@@ -625,13 +626,14 @@ function runMark(root: HTMLElement, word: string, drawIn: boolean, on: { ready: 
 
   const pick = (x: number, y: number) => {
     if (!cam || !where) return -1
+    const cam0 = cam
     const inside = (pts: Pt[]) => { let r = false; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) if (pts[i][1] > y !== pts[j][1] > y && x < ((pts[j][0] - pts[i][0]) * (y - pts[i][1])) / (pts[j][1] - pts[i][1]) + pts[i][0]) r = !r; return r }
-    const near = plan.letters.map((l, i) => ({ l, i })).sort((a, b) => cam.depth(b.l.x, b.l.y) - cam.depth(a.l.x, a.l.y) || a.l.x - b.l.x)
+    const near = plan.letters.map((l, i) => ({ l, i })).sort((a, b) => cam0.depth(b.l.x, b.l.y) - cam0.depth(a.l.x, b.l.y) || a.l.x - b.l.x)
     for (const { l, i } of near) {
       const h = live[i].h
       // counters count as part of the letter, so small shapes stay easy to grab
-      if (inside(l.loops[0].map((k) => cam.at(l.x + k[0], l.y + k[1], h)))) return i
-      for (const w of walls(l, cam.ca, cam.sa)) if (inside([cam.at(w.a[0], w.a[1], 0), cam.at(w.b[0], w.b[1], 0), cam.at(w.b[0], w.b[1], h), cam.at(w.a[0], w.a[1], h)])) return i
+      if (inside(l.loops[0].map((k) => cam0.at(l.x + k[0], l.y + k[1], h)))) return i
+      for (const w of walls(l, cam0.ca, cam0.sa)) if (inside([cam0.at(w.a[0], w.a[1], 0), cam0.at(w.b[0], w.b[1], 0), cam0.at(w.b[0], w.b[1], h), cam0.at(w.a[0], w.a[1], h)])) return i
     }
     return -1
   }
@@ -658,7 +660,7 @@ function runMark(root: HTMLElement, word: string, drawIn: boolean, on: { ready: 
     if (drag) {
       if (e.pointerId !== drag.id || drag.touch) return
       if (Math.abs(e.clientY - drag.y) > 3) drag.moved = true
-      if (drag.moved) setHeight(drag.i, drag.h + (drag.y - e.clientY) / (cam.u * cam.cp))
+      if (drag.moved && cam) setHeight(drag.i, drag.h + (drag.y - e.clientY) / (cam.u * cam.cp))
       return
     }
     if (e.pointerType === "touch") return
@@ -1079,7 +1081,7 @@ export default function IsometricPortfolioTemplate({
   }, [])
   useEffect(() => {
     mark.current = runMark(root.current!, word, drawIn, { ready: () => setReady(true), altered: setAltered, heights: setHeights })
-    return () => mark.current.stop()
+    return () => mark.current?.stop()
   }, [word, drawIn])
   useEffect(() => { mark.current?.recolor() }, [dark])
   useEffect(() => {
@@ -1122,7 +1124,9 @@ export default function IsometricPortfolioTemplate({
   }, [dark])
   const copy = () => { navigator.clipboard?.writeText(email).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1800) }).catch(() => {}) }
   const save = () => {
-    const url = URL.createObjectURL(new Blob([mark.current.svg()], { type: "image/svg+xml" })), a = document.createElement("a")
+    const m = mark.current
+    if (!m) return
+    const url = URL.createObjectURL(new Blob([m.svg()], { type: "image/svg+xml" })), a = document.createElement("a")
     a.href = url; a.download = word.toLowerCase() + "-isometric.svg"; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
 
