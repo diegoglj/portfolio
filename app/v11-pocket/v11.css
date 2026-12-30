@@ -1,0 +1,22 @@
+/* ============================================================
+   V11 — Card Stack (/v11-pocket)
+   Template oficial: Pocket Portfolio (@kedhareswer), copia directa en
+   components/versions/v11/pocket-portfolio.tsx (React-only, cero deps).
+   El <style> interno del componente (PPF_CSS, clases ppf-*) se scopea a
+   @scope (.v11-root) dentro del propio componente — patrón de
+   components/sections/shipped-with-framer/style.css. Los @keyframes
+   quedan globales (no scopeables por diseño).
+
+   Este archivo solo aporta el wrapper:
+   - .v11-root aísla el componente (stacking context) frente al host.
+   - Accent: el cliente NO quiere verdes y la marca del host es monocromo
+     B/N sin token de color → se conserva el rosa #f65ee3 (default del
+     template, ok para el cliente), pasado por la prop `accent`.
+   - Tema: se fuerza theme="dark" — el host es oscuro (--bg #0b0b0b,
+     monocromo) y <html> NO trae la clase .dark, así que theme="auto"
+     se quedaría en light. Documentado en app/v11-pocket/page.tsx.
+   ============================================================ */
+
+.v11-root {
+  isolation: isolate;
+}
