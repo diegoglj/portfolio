@@ -811,9 +811,15 @@ function BookDialog({ open, onClose, onBook, brand }: { open: boolean; onClose: 
   /* [open] es intencional del fuente: recalcula los próximos 5 días hábiles
      cada vez que se abre el dialog. La callback no lee open, así que
      exhaustive-deps lo marca innecesario; quitarlo congelaría las fechas
-     al montaje. */
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const days = React.useMemo(() => nextWeekdays(new Date(), 5), [open])
+     al montaje. Next 16 bloquea new Date() inline durante el prerender
+     (blocking-prerender-current-time-client): en el servidor se devuelve
+     [] sin llamar a Date — el dialog ni renderiza con open=false, así que
+     no hay mismatch de hidratación. */
+  const days = React.useMemo(
+    () => (typeof window === "undefined" ? [] : nextWeekdays(new Date(), 5)),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [open],
+  )
   const [day, setDay] = React.useState(0)
   const [time, setTime] = React.useState("")
   const [form, setForm] = React.useState({ name: "", email: "", company: "", message: "" })
