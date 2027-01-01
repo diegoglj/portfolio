@@ -264,6 +264,38 @@ export const V5_STATS = [
   { value: String(SKILLS.length), label: "stack" },
 ] as const;
 
+/* V13 Frosted Folder Lookbook — las cuatro hojas de la carpeta. Decisión de
+   Juan: las cuatro paradas más relevantes en orden (Freelance AI, Document
+   Chat RAG, LLM Development, DL Research·CFD). title/code/detail derivan de
+   PROJECTS (title→title, meta→code, tag→detail); image/alt son fotos Unsplash
+   tech/abstract en retrato 3:4 (params de crop verificados con curl -I, 200). */
+const V13_PHOTO: Record<string, { image: string; alt: string }> = {
+  "Freelance AI": {
+    image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=900&h=1200&fit=crop",
+    alt: "Macro de un circuito impreso con pistas de circuito brillando en cian",
+  },
+  "Document Chat RAG": {
+    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=900&h=1200&fit=crop",
+    alt: "Macro de componentes y chips de un circuito impreso en tonos cobre",
+  },
+  "LLM Development": {
+    image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=900&h=1200&fit=crop",
+    alt: "Editor de código oscuro con líneas de sintaxis coloreada",
+  },
+  "DL Research · CFD": {
+    image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=900&h=1200&fit=crop",
+    alt: "Lluvia de código verde estilo terminal sobre fondo negro",
+  },
+};
+
+export const V13_SHEETS = ["Freelance AI", "Document Chat RAG", "LLM Development", "DL Research · CFD"].flatMap(
+  (title) => {
+    const p = PROJECTS.find((x) => x.title === title);
+    const photo = V13_PHOTO[title];
+    return p && photo ? [{ title: p.title, code: p.meta, detail: p.tag, image: photo.image, alt: photo.alt }] : [];
+  },
+);
+
 /* Giant closing CTA — the "HABLEMOS" move */
 export const HABLEMOS = {
   question: "¿Trabajamos juntos?",

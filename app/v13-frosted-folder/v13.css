@@ -1,0 +1,24 @@
+/* ============================================================
+   V13 FROSTED FOLDER — CSS mínimo de la ruta.
+
+   El template (components/versions/v13/frosted-folder-lookbook.tsx)
+   inyecta su propio <style> interno (const STYLE) y trae todo
+   namespaced:
+   - clases con prefijo ffl-* (ningún selector global sin prefijo —
+     verificado leyendo el CSS del fuente);
+   - tokens CSS (--ffl-*) scopeados al root del componente;
+   - guard prefers-reduced-motion intacto del fuente;
+   - modo compacto (<700px) calculado en el layout del template.
+   Por eso NO se extrajo a este archivo ni se scopeó con @scope
+   (patrón shipped-with-framer, precedente v12): no hay reglas
+   globales que aislar. El <style> ffl-* NO se extrae ni scopea.
+
+   Aquí solo va el aislamiento del host:
+   - .v13-root crea un contexto de aislamiento (isolation) para que
+     nada del host (Lenis, CursorReticle/CursorBuild, Tailwind
+     preflight de globals.css) cruce hacia el template ni al revés.
+   ============================================================ */
+
+.v13-root {
+  isolation: isolate;
+}
